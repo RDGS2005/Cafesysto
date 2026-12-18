@@ -1,6 +1,6 @@
 # Flujo de Trabajo
 
-**Versión:** v1.4
+**Versión:** v2.0 <br>
 **Autor:** Equipo 6
 
 En este documento se describe la forma en la que se va a trabajar las contribuciones dentro del repositorio, es decir el flujo de trabajo.
@@ -22,9 +22,16 @@ En este documento se describe la forma en la que se va a trabajar las contribuci
     - [13-11-2026 (Diseño)](#13-11-2026-diseño)
     - [18-11-2026 (Implementación)](#18-11-2026-implementación)
     - [23-11-2026 (Pruebas y Despliegue)](#23-11-2026-pruebas-y-despliegue)
+    - [31-12-2026 (Análisis de Solicitudes de Cambio)](#31-12-2026-análisis-de-solicitudes-de-cambio)
+    - [14-01-2027 (Implementación de Solicitudes de Cambio)](#14-01-2027-implementación-de-solicitudes-de-cambio)
+    - [21-07-2027 (Implementación de Plan de Pruebas)](#21-07-2027-implementación-de-plan-de-pruebas)
   - [Gitflow](#gitflow)
     - [Estrategia de Ramificación](#estrategia-de-ramificación)
     - [Diagrama de Gitflow](#diagrama-de-gitflow)
+  - [Manejo de Solicitudes de Cambio](#manejo-de-solicitudes-de-cambio)
+    - [Fase de Análisis](#fase-de-análisis)
+    - [Fase de Implementación](#fase-de-implementación)
+    - [Fase de Pruebas](#fase-de-pruebas)
   - [Pull Requests](#pull-requests)
   - [Reglas de Trazabilidad y Consistencia](#reglas-de-trazabilidad-y-consistencia)
   - [Resolución de Conflictos](#resolución-de-conflictos)
@@ -80,18 +87,45 @@ Para la ejecución de cada fase se consideró adecuado un periodo de 5 días com
 
 > El integrador unificará los casos de pruebas y el manual de usuario
 
+### 31-12-2026 (Análisis de Solicitudes de Cambio)
+
+* Jorge Revelo - Realizar el análisis de las solicitudes de cambio CR-03 Y CR-04 incluyendo el plan de pruebas
+* Juan Chugá - Realizar el análisis de las solicitudes de cambio CR-01, CR-06 Y CR-08 incluyendo el plan de pruebas
+* Bryan Ayala - Realizar el análisis de las solicitudes de cambio CR-02 Y CR-05 incluyendo el plan de pruebas
+* Ricardo Garzón - Realizar el análisis de las solicitudes de cambio CR-07 y CR-09 incluyendo el plan de pruebas
+
+> A partir del análisis el integrador definirá fases y orden de implementación de los cambios
+
+### 14-01-2027 (Implementación de Solicitudes de Cambio)
+
+* Jorge Revelo - Implementar las solicitudes de cambio CR-03 Y CR-04 de acuerdo con su análisis
+* Juan Chugá - Implementar las solicitudes de cambio CR-01, CR-06 Y CR-08 de acuerdo con su análisis
+* Bryan Ayala - Implementar las solicitudes de cambio CR-02 Y CR-05 de acuerdo con su análisis
+* Ricardo Garzón - Implementar las solicitudes de cambio CR-07 y CR-09 de acuerdo con su análisis
+
+> El integrador unificará historias de usuario, diagramas de clase y módulos según corresponda
+
+### 21-07-2027 (Implementación de Plan de Pruebas)
+
+* Jorge Revelo - Implementar y ejecutar las pruebas para las solicitudes de cambio CR-03 Y CR-04 de acuerdo con su análisis
+* Juan Chugá - Implementar y ejecutar las pruebas para las solicitudes de cambio CR-01, CR-06 Y CR-08 de acuerdo con su análisis
+* Bryan Ayala - Implementar y ejecutar las pruebas para las solicitudes de cambio CR-02 Y CR-05 de acuerdo con su análisis
+* Ricardo Garzón - Implementar y ejecutar las pruebas para las solicitudes de cambio CR-07 y CR-09 de acuerdo con su análisis
+
+> El integrador realizará las pruebas de regresión
+
 ## Gitflow
 
 Para completar cada hito se seguirá la siguiente secuencia por cada integrante:
 
 1. El integrador abre un *issue* de tipo *feature* con la tarea del hito
 2. El integrador asigna el *issue* al integrante correspondiente
-3. El integrante actualiza la rama correspondiente combinando los cambios de la rama *develop*
+3. El integrante actualiza la rama correspondiente combinando los cambios de la rama `develop`
 4. El integrante trabaja en la rama correspondiente hasta cumplir la tarea
-5. El integrante realiza un *pull request* a la rama *develop*
-6. El integrador revisa el *pull request* y lo combina a la rama *develop*
+5. El integrante realiza un *pull request* a la rama `develop`
+6. El integrador revisa el *pull request* y lo combina a la rama `develop`
 
-Una vez completados los hitos en la rama *develop* se crea una rama para el *release* y se combina a la rama *main*.
+Una vez completados los hitos en la rama `develop` se crea una rama para el *release* y se combina a la rama *main*.
 
 ### Estrategia de Ramificación
 
@@ -238,6 +272,38 @@ gitGraph
     checkout develop
     merge release/1.0.0
 ```
+
+## Manejo de Solicitudes de Cambio
+
+Para cada solicitud de cambio se seguirá la siguiente secuencia:
+
+### Fase de Análisis
+
+1. El integrador abre un *issue* de tipo *feature* con la solicitud de cambio
+2. El integrador asigna el *issue* al integrante correspondiente
+3. El integrante crea la rama `feature/CR-##` desde `develop` según la solicitud de cambio `CR-##` asignada
+4. El integrante crea el documento de análisis de la solicitud de cambio
+5. El integrante realiza un *pull request* a la rama `develop`
+6. El integrador revisa, retroalimenta y aprueba el análisis
+
+### Fase de Implementación
+
+1. El integrante espera a que todos los análisis se encuentren aprobados
+2. El integrador autoriza la implementación de la solicitud de cambio `CR-##` asignada
+3. El integrante actualiza la rama correspondiente `feature/CR-##` combinando los cambios de la rama `develop`
+4. El integrante trabaja en la rama correspondiente `feature/CR-##` hasta cumplir la implementación
+5. El integrante realiza un *pull request* a la rama `develop`
+6. El integrador revisa el *pull request* y lo combina a la rama `develop`
+7. El integrador revisa, retroalimenta y aprueba la implementación
+
+### Fase de Pruebas
+
+1. El integrante espera a que todas las solicitudes de cambio se encuentren implementadas
+2. El integrador autoriza la implementación
+3. El integrante actualiza la rama correspondiente `feature/CR-##` combinando los cambios de la rama `develop`
+4. El integrante trabaja en la rama correspondiente `feature/CR-##` hasta cumplir las pruebas
+5. El integrante realiza un *pull request* a la rama `develop`
+6. El integrador revisa el *pull request* y lo combina a la rama `develop`
 
 ## Pull Requests
 
