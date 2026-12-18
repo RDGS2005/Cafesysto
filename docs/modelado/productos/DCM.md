@@ -2,7 +2,7 @@
 
 ## Versión
 
-v1.0
+v1.1
 
 ## Trazabilidad
 
@@ -20,19 +20,20 @@ namespace Productos {
     class ProductoController {
         -productoService: ProductoService
         +consultarMenu(): List~Producto~
-        +listarProductos(): List~Producto~
-        +registrarProducto(datos): Producto
-        +actualizarPrecio(codigo, precio)
-        +actualizarDisponibilidad(codigo, estado)
+        +listarProductos(contexto): List~Producto~
+        +registrarProducto(contexto, datos): Producto
+        +actualizarPrecio(contexto, codigo, precio)
+        +actualizarDisponibilidad(contexto, codigo, estado)
     }
 
     class ProductoService {
         -productoRepository: ProductoRepository
+        -autenticacionService: AutenticacionService
         +obtenerMenu(): List~Producto~
-        +listarTodos(): List~Producto~
-        +registrar(datos): Producto
-        +actualizarPrecio(codigo, precio)
-        +actualizarDisponibilidad(codigo, estado)
+        +listarTodos(contexto): List~Producto~
+        +registrar(contexto, datos): Producto
+        +actualizarPrecio(contexto, codigo, precio)
+        +actualizarDisponibilidad(contexto, codigo, estado)
         +buscarPorCodigo(codigo): Producto
         +estaDisponible(codigo): boolean
         +obtenerPrecioVigente(codigo): Decimal
@@ -79,13 +80,40 @@ namespace Pedidos{
     }
 }
 
+namespace Usuarios {
+    class AutenticacionService {
+        +exigirRol(contexto, rol): Usuario
+    }
+
+    class ContextoAutenticado {
+        -identificador: String
+        -rol: RolUsuario
+    }
+
+    class Usuario {
+        <<abstract>>
+        +obtenerRol(): RolUsuario
+    }
+
+    class RolUsuario {
+        <<enumeration>>
+        CLIENTE
+        PERSONAL
+        ADMINISTRADOR
+    }
+}
+
     ProductoController --> ProductoService : utiliza
     ProductoService --> ProductoRepository : utiliza
+    ProductoService ..> AutenticacionService : exige PERSONAL
     ProductoRepository ..> Producto: persiste
-    Producto --> EstadoProducto
+    Producto --> EstadoProducto : estado
 
     PedidoService ..> ProductoService: consulta
     DetallePedido "*" --> "1" Producto: referencia
+    AutenticacionService ..> ContextoAutenticado : interpreta
+    AutenticacionService ..> Usuario : consulta y valida
+    Usuario ..> RolUsuario : determina segun subtipo
 
 ```
 
@@ -102,5 +130,7 @@ namespace Pedidos{
 - Los productos no se borran, se marcan como NO_DISPONIBLE, para no afectar a los pedidos existentes (RFM-03-2).
 - Para aclarar las consultas: obtenerMenu devuelve solo los productos disponibles, para el cliente (RFM-01). listarTodos devuelve todos, para que el personal pueda volver a habilitarlos (RFM-03-2).
 - Todo producto se registra como DISPONIBLE salvo que el personal indique lo contrario (RFM-02).
-- Solo el personal puede registrar o editar los productos, y el personal es controlado por el módulo de usuarios (RFU-04).
-- El namespace Pedidos es provisional y solo tiene los métodos y atributos necesarios para interactuar con Productos.
+- Solo el personal puede listar todos los productos, registrar productos o editar precio y disponibilidad. Las operaciones reciben `contexto` y `ProductoService` delega la autorización en `AutenticacionService.exigirRol(contexto, PERSONAL)` (RFU-04).
+- `consultarMenu` y `obtenerMenu` son consultas públicas que devuelven únicamente productos con estado DISPONIBLE.
+- `ContextoAutenticado` representa la identidad ya validada por el servidor; no se acepta un rol ni una identidad manipulable desde el formulario.
+- El namespace Usuarios incluye solo las clases necesarias para expresar la dependencia con autenticación. El namespace Pedidos conserva únicamente los métodos y atributos necesarios para interactuar con Productos.
