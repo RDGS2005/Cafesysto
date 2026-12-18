@@ -9,8 +9,6 @@ Se agregan cupones de descuento para aplicar en los pedidos y reducir el precio
 - Origen: SC-10
 - Fecha de Solicitud: 15/12/2026
 - Versión Afectada: v1.0.0
-- Issue: #2
-- Pull Request: Pendiente
 
 ## Clasificación
 
