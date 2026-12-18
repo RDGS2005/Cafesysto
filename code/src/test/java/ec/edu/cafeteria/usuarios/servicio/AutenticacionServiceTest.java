@@ -18,6 +18,12 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+/**
+ * Clase AutenticacionServiceTest.
+ *
+ * @version 1.0
+ * @since 1.0.0
+ */
 
 @ExtendWith(MockitoExtension.class)
 class AutenticacionServiceTest {
@@ -27,6 +33,12 @@ class AutenticacionServiceTest {
     @Mock private SesionService sesionService;
     @InjectMocks private AutenticacionService autenticacionService;
 
+    /**
+     * Ejecuta cliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Cliente cliente() {
         Cliente cliente = new Cliente();
         cliente.setCorreo("ana@institucion.edu.ec");
@@ -34,6 +46,12 @@ class AutenticacionServiceTest {
         return cliente;
     }
 
+    /**
+     * Ejecuta personal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Personal personal() {
         Personal personal = new Personal();
         personal.setCorreo("empleado@gmail.com");
@@ -41,6 +59,12 @@ class AutenticacionServiceTest {
         return personal;
     }
 
+    /**
+     * Ejecuta administrador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Administrador administrador(boolean requiereCambio) {
         Administrador administrador = new Administrador();
         administrador.setNombreUsuario("admin");
@@ -49,6 +73,12 @@ class AutenticacionServiceTest {
         return administrador;
     }
 
+    /**
+     * Ejecuta ingresarCliente_devuelveElClienteConCredencialesCorrectas.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void ingresarCliente_devuelveElClienteConCredencialesCorrectas() {
         Cliente cliente = cliente();
@@ -61,6 +91,12 @@ class AutenticacionServiceTest {
         verify(claveHasher).verificar("Clave1234", "hash-cliente");
     }
 
+    /**
+     * Ejecuta ingresarCliente_rechazaClaveIncorrecta.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void ingresarCliente_rechazaClaveIncorrecta() {
         Cliente cliente = cliente();
@@ -73,6 +109,12 @@ class AutenticacionServiceTest {
         verify(claveHasher).verificar("incorrecta", "hash-cliente");
     }
 
+    /**
+     * Ejecuta ingresarCliente_rechazaUsuarioInexistente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void ingresarCliente_rechazaUsuarioInexistente() {
         when(usuarioRepository.buscarPorCorreo("nadie@institucion.edu.ec")).thenReturn(Optional.empty());
@@ -84,6 +126,12 @@ class AutenticacionServiceTest {
         verifyNoInteractions(claveHasher);
     }
 
+    /**
+     * Ejecuta ingresarCliente_rechazaSiElUsuarioNoEsCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void ingresarCliente_rechazaSiElUsuarioNoEsCliente() {
         Personal personal = personal();
@@ -96,6 +144,12 @@ class AutenticacionServiceTest {
         verifyNoInteractions(claveHasher);
     }
 
+    /**
+     * Ejecuta ingresarPersonal_devuelveElPersonalConCredencialesCorrectas.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void ingresarPersonal_devuelveElPersonalConCredencialesCorrectas() {
         Personal personal = personal();
@@ -108,6 +162,12 @@ class AutenticacionServiceTest {
         verify(usuarioRepository).buscarPorCorreo("empleado@gmail.com");
     }
 
+    /**
+     * Ejecuta ingresarPersonal_rechazaCredencialesInvalidas.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void ingresarPersonal_rechazaCredencialesInvalidas() {
         Personal personal = personal();
@@ -120,6 +180,12 @@ class AutenticacionServiceTest {
         verify(claveHasher).verificar("clave-incorrecta", "hash-personal");
     }
 
+    /**
+     * Ejecuta ingresarAdministrador_devuelveElAdministradorConCredencialesCorrectas.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void ingresarAdministrador_devuelveElAdministradorConCredencialesCorrectas() {
         Administrador administrador = administrador(true);
@@ -132,6 +198,12 @@ class AutenticacionServiceTest {
         assertTrue(obtenido.debeCambiarClave(), "El login no debe eliminar el cambio pendiente");
     }
 
+    /**
+     * Ejecuta ingresarAdministrador_rechazaCredencialesInvalidas.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void ingresarAdministrador_rechazaCredencialesInvalidas() {
         when(usuarioRepository.buscarAdministrador("desconocido")).thenReturn(Optional.empty());
@@ -143,6 +215,12 @@ class AutenticacionServiceTest {
         verifyNoInteractions(claveHasher);
     }
 
+    /**
+     * Ejecuta ingresar_usaElMismoMensajeGenericoParaCualquierFallo.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void ingresar_usaElMismoMensajeGenericoParaCualquierFallo() {
         Cliente cliente = cliente();
@@ -167,6 +245,12 @@ class AutenticacionServiceTest {
         assertEquals(noExiste, rolIncorrecto);
     }
 
+    /**
+     * Ejecuta exigirRol_devuelveElUsuarioSiElRolCoincide.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void exigirRol_devuelveElUsuarioSiElRolCoincide() {
         Cliente cliente = cliente();
@@ -177,6 +261,12 @@ class AutenticacionServiceTest {
         verify(usuarioRepository).buscarPorCorreo(cliente.getCorreo());
     }
 
+    /**
+     * Ejecuta exigirRol_rechazaSinContexto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void exigirRol_rechazaSinContexto() {
         NoAutenticadoException error = assertThrows(NoAutenticadoException.class,
@@ -186,6 +276,12 @@ class AutenticacionServiceTest {
         verifyNoInteractions(usuarioRepository);
     }
 
+    /**
+     * Ejecuta exigirRol_rechazaRolIncorrecto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void exigirRol_rechazaRolIncorrecto() {
         ContextoAutenticado contexto = new ContextoAutenticado("empleado@gmail.com", RolUsuario.PERSONAL);
@@ -197,6 +293,12 @@ class AutenticacionServiceTest {
         verifyNoInteractions(usuarioRepository);
     }
 
+    /**
+     * Ejecuta exigirRol_rechazaAdministradorConCambioDeClavePendiente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void exigirRol_rechazaAdministradorConCambioDeClavePendiente() {
         Administrador administrador = administrador(true);
@@ -209,6 +311,12 @@ class AutenticacionServiceTest {
         assertTrue(error.getMessage().contains("cambiar"));
     }
 
+    /**
+     * Ejecuta obtenerClienteAutenticado_devuelveElClienteDelContexto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void obtenerClienteAutenticado_devuelveElClienteDelContexto() {
         Cliente cliente = cliente();
@@ -218,6 +326,12 @@ class AutenticacionServiceTest {
         assertSame(cliente, autenticacionService.obtenerClienteAutenticado(contexto));
     }
 
+    /**
+     * Ejecuta obtenerClienteAutenticado_rechazaSiElContextoNoEsDeCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void obtenerClienteAutenticado_rechazaSiElContextoNoEsDeCliente() {
         ContextoAutenticado contexto = new ContextoAutenticado("empleado@gmail.com", RolUsuario.PERSONAL);
@@ -227,6 +341,12 @@ class AutenticacionServiceTest {
         verifyNoInteractions(usuarioRepository);
     }
 
+    /**
+     * Ejecuta exigirAdministradorSinBloqueo_devuelveElAdministradorSinCambioPendiente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void exigirAdministradorSinBloqueo_devuelveElAdministradorSinCambioPendiente() {
         Administrador administrador = administrador(false);
@@ -236,6 +356,12 @@ class AutenticacionServiceTest {
         assertSame(administrador, autenticacionService.exigirAdministradorSinBloqueo(contexto));
     }
 
+    /**
+     * Ejecuta cambiarClaveAdministrador_actualizaElHashYLaMarca.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarClaveAdministrador_actualizaElHashYLaMarca() {
         Administrador administrador = administrador(true);
@@ -252,6 +378,12 @@ class AutenticacionServiceTest {
         verify(usuarioRepository).save(same(administrador));
     }
 
+    /**
+     * Ejecuta cambiarClaveAdministrador_rechazaClaveActualIncorrecta.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarClaveAdministrador_rechazaClaveActualIncorrecta() {
         Administrador administrador = administrador(true);
@@ -268,6 +400,12 @@ class AutenticacionServiceTest {
         verify(claveHasher, never()).generarHash(anyString());
     }
 
+    /**
+     * Ejecuta cambiarClaveAdministrador_rechazaConfirmacionDistinta.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarClaveAdministrador_rechazaConfirmacionDistinta() {
         Administrador administrador = administrador(true);
@@ -283,6 +421,12 @@ class AutenticacionServiceTest {
         verify(usuarioRepository, never()).save(any());
     }
 
+    /**
+     * Ejecuta cambiarClaveAdministrador_rechazaNuevaClaveIgualALaActual.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarClaveAdministrador_rechazaNuevaClaveIgualALaActual() {
         Administrador administrador = administrador(true);
@@ -299,6 +443,12 @@ class AutenticacionServiceTest {
         verify(usuarioRepository, never()).save(any());
     }
 
+    /**
+     * Ejecuta cambiarClaveAdministrador_conservaElEstadoAnteriorSiHayError.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarClaveAdministrador_conservaElEstadoAnteriorSiHayError() {
         Administrador administrador = administrador(true);

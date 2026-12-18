@@ -6,6 +6,8 @@ package ec.edu.cafeteria.pedidos.entidad;
  * <p>La progresión válida es estrictamente secuencial:
  * {@link #PENDIENTE} &rarr; {@link #EN_PREPARACION} &rarr;
  * {@link #LISTO_PARA_RETIRAR} &rarr; {@link #ENTREGADO}.</p>
+ * @version 1.0
+ * @since 1.0.0
  */
 public enum EstadoPedido {
 

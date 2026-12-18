@@ -17,6 +17,8 @@ import lombok.Setter;
 /**
  * Raíz de la jerarquía de usuarios. Se guarda en una sola tabla ("usuario");
  * la columna "rol" actúa como discriminador del subtipo.
+ * @version 1.0
+ * @since 1.0.0
  */
 @Entity
 @Table(name = "usuario")
@@ -34,6 +36,12 @@ public abstract class Usuario {
     @Column(name = "clave_hash", nullable = false)
     private String claveHash;
 
+    /**
+     * Ejecuta obtenerClaveHash.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     public String obtenerClaveHash() {
         return claveHash;
     }
@@ -41,8 +49,16 @@ public abstract class Usuario {
     /**
      * Identificador de acceso: correo para clientes y personal, nombre de usuario
      * para el administrador.
+     * @version 1.0
+     * @since 1.0.0
      */
     public abstract String obtenerTokenAcceso();
 
+    /**
+     * Ejecuta obtenerRol.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     public abstract RolUsuario obtenerRol();
 }

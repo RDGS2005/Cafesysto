@@ -15,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
  * exige cambiar la
  * contraseña en el primer acceso. Reiniciar la aplicación no restablece las
  * credenciales.
+ * @version 1.0
+ * @since 1.0.0
  */
 @Component
 public class AdministradorInicializador implements ApplicationRunner {
@@ -25,6 +27,12 @@ public class AdministradorInicializador implements ApplicationRunner {
     private final ClaveHasher claveHasher;
     private final CafeteriaProperties propiedades;
 
+    /**
+     * Ejecuta AdministradorInicializador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     public AdministradorInicializador(UsuarioRepository usuarioRepository, ClaveHasher claveHasher,
             CafeteriaProperties propiedades) {
         this.usuarioRepository = usuarioRepository;
@@ -32,6 +40,12 @@ public class AdministradorInicializador implements ApplicationRunner {
         this.propiedades = propiedades;
     }
 
+    /**
+     * Ejecuta run.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Override
     @Transactional
     public void run(ApplicationArguments args) {

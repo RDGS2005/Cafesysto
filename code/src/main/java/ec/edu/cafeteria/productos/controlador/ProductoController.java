@@ -22,6 +22,8 @@ import java.util.List;
 /**
  * Punto de entrada HTTP del módulo de productos. Delega toda la lógica en
  * {@link ProductoService}.
+ * @version 1.0
+ * @since 1.0.0
  */
 @RestController
 @RequestMapping("/api/productos")
@@ -33,6 +35,8 @@ public class ProductoController {
      * Crea el controlador con su servicio.
      *
      * @param productoService servicio del módulo de productos
+     * @version 1.0
+     * @since 1.0.0
      */
     public ProductoController(ProductoService productoService) {
         this.productoService = productoService;
@@ -69,6 +73,8 @@ public class ProductoController {
      * @param contexto usuario autenticado
      * @param datos datos del producto
      * @return el producto registrado
+     * @version 1.0
+     * @since 1.0.0
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -83,6 +89,8 @@ public class ProductoController {
      * @param contexto usuario autenticado
      * @param codigo código del producto
      * @param datos nuevo precio
+     * @version 1.0
+     * @since 1.0.0
      */
     @PatchMapping("/{codigo}/precio")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -97,6 +105,8 @@ public class ProductoController {
      * @param contexto usuario autenticado
      * @param codigo código del producto
      * @param datos nuevo estado de disponibilidad
+     * @version 1.0
+     * @since 1.0.0
      */
     @PatchMapping("/{codigo}/disponibilidad")
     @ResponseStatus(HttpStatus.NO_CONTENT)

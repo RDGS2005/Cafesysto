@@ -16,6 +16,8 @@ import java.math.BigDecimal;
 /**
  * Línea de detalle de un pedido que vincula un {@link Producto} con su cantidad
  * solicitada y el precio unitario congelado al momento del pedido (RN-NEG-01, RN-NEG-04).
+ * @version 1.0
+ * @since 1.0.0
  */
 @Entity
 @Table(name = "detalle_pedido")
@@ -44,6 +46,8 @@ public class DetallePedido {
 
     /**
      * Constructor requerido por JPA. No debe usarse directamente desde la lógica de negocio.
+     * @version 1.0
+     * @since 1.0.0
      */
     protected DetallePedido() {
     }
@@ -55,6 +59,8 @@ public class DetallePedido {
      * @param producto producto seleccionado del menú
      * @param cantidad cantidad solicitada, debe ser un entero positivo
      * @param precioUnitario precio unitario registrado para el detalle (RN-NEG-04)
+     * @version 1.0
+     * @since 1.0.0
      */
     public DetallePedido(Producto producto, Integer cantidad, BigDecimal precioUnitario) {
         if (producto == null) {
@@ -77,6 +83,8 @@ public class DetallePedido {
      * en el detalle por la cantidad solicitada (RN-NEG-03, RN-NEG-04).
      *
      * @return subtotal calculado de la línea
+     * @version 1.0
+     * @since 1.0.0
      */
     public BigDecimal calcularSubtotal() {
         if (precioUnitario == null || cantidad == null) {
@@ -89,6 +97,8 @@ public class DetallePedido {
      * Actualiza la cantidad solicitada del producto en este detalle y recalcula el subtotal.
      *
      * @param nuevaCantidad nueva cantidad solicitada, debe ser un entero positivo (RN-NEG-01)
+     * @version 1.0
+     * @since 1.0.0
      */
     public void actualizarCantidad(Integer nuevaCantidad) {
         if (nuevaCantidad == null || nuevaCantidad <= 0) {
@@ -102,6 +112,8 @@ public class DetallePedido {
      * Asocia este detalle a su pedido padre.
      *
      * @param pedido pedido al que pertenece el detalle
+     * @version 1.0
+     * @since 1.0.0
      */
     public void asignarPedido(Pedido pedido) {
         this.pedido = pedido;
@@ -111,6 +123,8 @@ public class DetallePedido {
      * Devuelve el identificador interno del detalle.
      *
      * @return identificador del detalle
+     * @version 1.0
+     * @since 1.0.0
      */
     public Long getId() {
         return id;
@@ -120,6 +134,8 @@ public class DetallePedido {
      * Devuelve el pedido al que pertenece este detalle.
      *
      * @return pedido padre
+     * @version 1.0
+     * @since 1.0.0
      */
     public Pedido getPedido() {
         return pedido;
@@ -129,6 +145,8 @@ public class DetallePedido {
      * Devuelve el producto referenciado por este detalle.
      *
      * @return producto del menú
+     * @version 1.0
+     * @since 1.0.0
      */
     public Producto getProducto() {
         return producto;
@@ -138,6 +156,8 @@ public class DetallePedido {
      * Devuelve la cantidad solicitada del producto.
      *
      * @return cantidad entera positiva
+     * @version 1.0
+     * @since 1.0.0
      */
     public Integer getCantidad() {
         return cantidad;
@@ -147,6 +167,8 @@ public class DetallePedido {
      * Devuelve el precio unitario registrado para el detalle (inmutable tras confirmar).
      *
      * @return precio unitario congelado
+     * @version 1.0
+     * @since 1.0.0
      */
     public BigDecimal getPrecioUnitario() {
         return precioUnitario;
@@ -156,6 +178,8 @@ public class DetallePedido {
      * Devuelve el subtotal vigente del detalle.
      *
      * @return subtotal calculado
+     * @version 1.0
+     * @since 1.0.0
      */
     public BigDecimal getSubtotal() {
         return calcularSubtotal();

@@ -11,6 +11,8 @@ import java.util.Optional;
 /**
  * Acceso a los productos persistidos. Hereda de {@link JpaRepository} las operaciones
  * para guardar y actualizar ({@code save}).
+ * @version 1.0
+ * @since 1.0.0
  */
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
@@ -28,6 +30,8 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
      *
      * @param nombre nombre a comprobar
      * @return {@code true} si el nombre ya está registrado
+     * @version 1.0
+     * @since 1.0.0
      */
     @Query("select count(p) > 0 from Producto p where lower(p.nombre) = lower(:nombre)")
     boolean existeNombre(@Param("nombre") String nombre);

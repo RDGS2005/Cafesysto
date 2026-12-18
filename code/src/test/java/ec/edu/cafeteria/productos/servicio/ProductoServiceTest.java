@@ -36,6 +36,8 @@ import static org.mockito.Mockito.when;
 /**
  * Pruebas unitarias de {@link ProductoService}. El repositorio y la autenticación se
  * simulan con Mockito.
+ * @version 1.0
+ * @since 1.0.0
  */
 @ExtendWith(MockitoExtension.class)
 class ProductoServiceTest {
@@ -55,15 +57,33 @@ class ProductoServiceTest {
     @InjectMocks
     private ProductoService productoService;
 
+    /**
+     * Ejecuta crearProducto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Producto crearProducto(String codigo, String nombre, EstadoProducto estado) {
         return new Producto(codigo, nombre, new BigDecimal("1.50"), estado);
     }
 
+    /**
+     * Ejecuta rechazarRolPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private void rechazarRolPersonal(ContextoAutenticado contexto) {
         when(autenticacionService.exigirRol(contexto, RolUsuario.PERSONAL))
                 .thenThrow(new AccesoDenegadoException("Acceso denegado"));
     }
 
+    /**
+     * Ejecuta obtenerMenu_devuelveSoloProductosDisponibles.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void obtenerMenu_devuelveSoloProductosDisponibles() {
         List<Producto> disponibles =
@@ -77,6 +97,12 @@ class ProductoServiceTest {
         verifyNoInteractions(autenticacionService);
     }
 
+    /**
+     * Ejecuta listarTodos_devuelveTodosLosProductosParaElPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void listarTodos_devuelveTodosLosProductosParaElPersonal() {
         List<Producto> todos = List.of(
@@ -90,6 +116,12 @@ class ProductoServiceTest {
         verify(autenticacionService).exigirRol(PERSONAL, RolUsuario.PERSONAL);
     }
 
+    /**
+     * Ejecuta listarTodos_rechazaSiNoEsPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void listarTodos_rechazaSiNoEsPersonal() {
         rechazarRolPersonal(CLIENTE);
@@ -98,6 +130,12 @@ class ProductoServiceTest {
         verify(productoRepository, never()).buscarTodos();
     }
 
+    /**
+     * Ejecuta registrar_guardaElProductoConCodigoGeneradoYDisponiblePorDefecto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrar_guardaElProductoConCodigoGeneradoYDisponiblePorDefecto() {
         RegistroProductoRequest datos =
@@ -118,9 +156,21 @@ class ProductoServiceTest {
         assertEquals(EstadoProducto.DISPONIBLE, guardado.getEstado());
     }
 
+    /**
+     * Ejecuta registrar_respetaElEstadoIndicadoPorElPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrar_respetaElEstadoIndicadoPorElPersonal() {
         RegistroProductoRequest datos = new RegistroProductoRequest(
+                /**
+                 * Ejecuta BigDecimal.
+                 *
+                 * @version 1.0
+                 * @since 1.0.0
+                 */
                 "Té", new BigDecimal("0.80"), EstadoProducto.NO_DISPONIBLE);
         when(productoRepository.existeNombre("Té")).thenReturn(false);
         when(productoRepository.save(any(Producto.class)))
@@ -131,6 +181,12 @@ class ProductoServiceTest {
         assertEquals(EstadoProducto.NO_DISPONIBLE, registrado.getEstado());
     }
 
+    /**
+     * Ejecuta registrar_rechazaPrecioNoPositivo.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrar_rechazaPrecioNoPositivo() {
         RegistroProductoRequest datos =
@@ -140,6 +196,12 @@ class ProductoServiceTest {
         verify(productoRepository, never()).save(any(Producto.class));
     }
 
+    /**
+     * Ejecuta registrar_rechazaNombreDuplicado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrar_rechazaNombreDuplicado() {
         RegistroProductoRequest datos =
@@ -150,6 +212,12 @@ class ProductoServiceTest {
         verify(productoRepository, never()).save(any(Producto.class));
     }
 
+    /**
+     * Ejecuta registrar_rechazaSiNoEsPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrar_rechazaSiNoEsPersonal() {
         RegistroProductoRequest datos =
@@ -161,6 +229,12 @@ class ProductoServiceTest {
         verify(productoRepository, never()).save(any(Producto.class));
     }
 
+    /**
+     * Ejecuta actualizarPrecio_cambiaElPrecioDelProducto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void actualizarPrecio_cambiaElPrecioDelProducto() {
         Producto producto = crearProducto(CODIGO, "Café", EstadoProducto.DISPONIBLE);
@@ -173,6 +247,12 @@ class ProductoServiceTest {
         verify(productoRepository).save(producto);
     }
 
+    /**
+     * Ejecuta actualizarPrecio_rechazaPrecioNoPositivo.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void actualizarPrecio_rechazaPrecioNoPositivo() {
         BigDecimal precioNegativo = new BigDecimal("-1.00");
@@ -182,6 +262,12 @@ class ProductoServiceTest {
         verify(productoRepository, never()).save(any(Producto.class));
     }
 
+    /**
+     * Ejecuta actualizarPrecio_rechazaSiNoEsPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void actualizarPrecio_rechazaSiNoEsPersonal() {
         BigDecimal nuevoPrecio = new BigDecimal("2.00");
@@ -192,6 +278,12 @@ class ProductoServiceTest {
         verify(productoRepository, never()).save(any(Producto.class));
     }
 
+    /**
+     * Ejecuta actualizarDisponibilidad_marcaNoDisponibleSinBorrarElProducto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void actualizarDisponibilidad_marcaNoDisponibleSinBorrarElProducto() {
         Producto producto = crearProducto(CODIGO, "Café", EstadoProducto.DISPONIBLE);
@@ -204,6 +296,12 @@ class ProductoServiceTest {
         verify(productoRepository, never()).delete(any(Producto.class));
     }
 
+    /**
+     * Ejecuta actualizarDisponibilidad_permiteVolverAHabilitarElProducto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void actualizarDisponibilidad_permiteVolverAHabilitarElProducto() {
         Producto producto = crearProducto(CODIGO, "Café", EstadoProducto.NO_DISPONIBLE);
@@ -215,6 +313,12 @@ class ProductoServiceTest {
         verify(productoRepository).save(producto);
     }
 
+    /**
+     * Ejecuta buscarPorCodigo_devuelveElProducto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void buscarPorCodigo_devuelveElProducto() {
         Producto producto = crearProducto(CODIGO, "Café", EstadoProducto.DISPONIBLE);
@@ -225,6 +329,12 @@ class ProductoServiceTest {
         assertSame(producto, encontrado);
     }
 
+    /**
+     * Ejecuta buscarPorCodigo_rechazaCodigoInexistente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void buscarPorCodigo_rechazaCodigoInexistente() {
         when(productoRepository.buscarPorCodigo("PRD-NOEXIS")).thenReturn(Optional.empty());
@@ -233,6 +343,12 @@ class ProductoServiceTest {
                 () -> productoService.buscarPorCodigo("PRD-NOEXIS"));
     }
 
+    /**
+     * Ejecuta estaDisponible_devuelveElEstadoDeDisponibilidad.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void estaDisponible_devuelveElEstadoDeDisponibilidad() {
         Producto disponible = crearProducto(CODIGO, "Café", EstadoProducto.DISPONIBLE);
@@ -245,6 +361,12 @@ class ProductoServiceTest {
         assertFalse(productoService.estaDisponible("PRD-TE0001"));
     }
 
+    /**
+     * Ejecuta obtenerPrecioVigente_devuelveElPrecioActual.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void obtenerPrecioVigente_devuelveElPrecioActual() {
         Producto producto = crearProducto(CODIGO, "Café", EstadoProducto.DISPONIBLE);

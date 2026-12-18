@@ -19,6 +19,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+/**
+ * Clase UsuarioControllerTest.
+ *
+ * @version 1.0
+ * @since 1.0.0
+ */
 
 @ExtendWith(MockitoExtension.class)
 class UsuarioControllerTest {
@@ -26,6 +32,12 @@ class UsuarioControllerTest {
     @Mock private UsuarioService usuarioService;
     @InjectMocks private UsuarioController usuarioController;
 
+    /**
+     * Ejecuta registrarCliente_delegaEnElServicioYDevuelveElCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarCliente_delegaEnElServicioYDevuelveElCliente() {
         RegistroClienteRequest solicitud = new RegistroClienteRequest(
@@ -51,6 +63,12 @@ class UsuarioControllerTest {
         verify(usuarioService).registrarCliente(solicitud);
     }
 
+    /**
+     * Ejecuta registrarPersonal_delegaEnElServicioConElContexto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarPersonal_delegaEnElServicioConElContexto() {
         ContextoAutenticado administrador = new ContextoAutenticado("admin", RolUsuario.ADMINISTRADOR);

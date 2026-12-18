@@ -23,6 +23,8 @@ import java.util.List;
  * <p>Las operaciones de gestión del menú exigen el rol {@link RolUsuario#PERSONAL}.
  * Los métodos {@link #buscarPorCodigo(String)}, {@link #estaDisponible(String)} y
  * {@link #obtenerPrecioVigente(String)} son el contrato que usa el módulo de pedidos.</p>
+ * @version 1.0
+ * @since 1.0.0
  */
 @Service
 public class ProductoService {
@@ -40,6 +42,8 @@ public class ProductoService {
      *
      * @param productoRepository repositorio de productos
      * @param autenticacionService servicio que verifica el rol del usuario
+     * @version 1.0
+     * @since 1.0.0
      */
     public ProductoService(ProductoRepository productoRepository,
                            AutenticacionService autenticacionService) {
@@ -81,6 +85,8 @@ public class ProductoService {
      * @throws NegocioException si el nombre está vacío o el precio no es mayor que cero
      * @throws ConflictoException si ya existe un producto con el mismo nombre
      * @throws ec.edu.cafeteria.comun.excepcion.ApiException si el usuario no es personal
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public Producto registrar(ContextoAutenticado contexto, RegistroProductoRequest datos) {
@@ -110,6 +116,8 @@ public class ProductoService {
      * @throws NegocioException si el precio no es mayor que cero
      * @throws RecursoNoEncontradoException si no existe un producto con ese código
      * @throws ec.edu.cafeteria.comun.excepcion.ApiException si el usuario no es personal
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public void actualizarPrecio(ContextoAutenticado contexto, String codigo, BigDecimal precio) {
@@ -130,6 +138,8 @@ public class ProductoService {
      * @throws NegocioException si no se indica el estado
      * @throws RecursoNoEncontradoException si no existe un producto con ese código
      * @throws ec.edu.cafeteria.comun.excepcion.ApiException si el usuario no es personal
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public void actualizarDisponibilidad(ContextoAutenticado contexto, String codigo,
@@ -149,6 +159,8 @@ public class ProductoService {
      * @param codigo código del producto
      * @return el producto encontrado
      * @throws RecursoNoEncontradoException si no existe un producto con ese código
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional(readOnly = true)
     public Producto buscarPorCodigo(String codigo) {
@@ -164,6 +176,8 @@ public class ProductoService {
      * @param codigo código del producto
      * @return {@code true} si el producto está disponible
      * @throws RecursoNoEncontradoException si no existe un producto con ese código
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional(readOnly = true)
     public boolean estaDisponible(String codigo) {
@@ -177,30 +191,62 @@ public class ProductoService {
      * @param codigo código del producto
      * @return precio vigente del producto
      * @throws RecursoNoEncontradoException si no existe un producto con ese código
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional(readOnly = true)
     public BigDecimal obtenerPrecioVigente(String codigo) {
         return buscarPorCodigo(codigo).getPrecio();
     }
 
+    /**
+     * Ejecuta exigirPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private void exigirPersonal(ContextoAutenticado contexto) {
         autenticacionService.exigirRol(contexto, RolUsuario.PERSONAL);
     }
 
+    /**
+     * Ejecuta exigirPrecioValido.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private void exigirPrecioValido(BigDecimal precio) {
         if (!validarPrecio(precio)) {
             throw new NegocioException("El precio debe ser mayor que cero");
         }
     }
 
+    /**
+     * Ejecuta validarPrecio.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private boolean validarPrecio(BigDecimal precio) {
         return precio != null && precio.signum() > 0;
     }
 
+    /**
+     * Ejecuta validarNombreUnico.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private boolean validarNombreUnico(String nombre) {
         return !productoRepository.existeNombre(nombre);
     }
 
+    /**
+     * Ejecuta generarCodigo.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private String generarCodigo() {
         String codigo;
         do {

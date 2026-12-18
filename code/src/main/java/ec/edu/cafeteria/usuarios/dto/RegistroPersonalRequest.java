@@ -9,6 +9,8 @@ import jakarta.validation.constraints.Size;
  * Datos para registrar personal (RFU-05).
  * PENDIENTE: RFU-05 no define cómo se asigna la contraseña inicial; por ahora
  * la envía el administrador.
+ * @version 1.0
+ * @since 1.0.0
  */
 public record RegistroPersonalRequest(
                 @NotBlank String nombre,

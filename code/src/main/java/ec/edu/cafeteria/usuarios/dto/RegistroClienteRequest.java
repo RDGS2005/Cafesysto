@@ -8,6 +8,8 @@ import jakarta.validation.constraints.Size;
 /**
  * Datos del formulario de registro de cliente (RFU-01). El código lo genera el
  * sistema.
+ * @version 1.0
+ * @since 1.0.0
  */
 public record RegistroClienteRequest(
                 @NotBlank String nombre,

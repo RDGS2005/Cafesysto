@@ -16,6 +16,8 @@ import java.util.List;
  * @param estado estado actual del pedido
  * @param codigoCliente código del cliente propietario
  * @param detalles lista de productos y cantidades del pedido
+ * @version 1.0
+ * @since 1.0.0
  */
 public record PedidoResponse(String codigoRetiro, OffsetDateTime fechaRegistro, BigDecimal total,
                              EstadoPedido estado, String codigoCliente, List<DetallePedidoResponse> detalles) {
@@ -25,6 +27,8 @@ public record PedidoResponse(String codigoRetiro, OffsetDateTime fechaRegistro, 
      *
      * @param pedido entidad de pedido confirmado
      * @return representación de salida del pedido
+     * @version 1.0
+     * @since 1.0.0
      */
     public static PedidoResponse desde(Pedido pedido) {
         List<DetallePedidoResponse> detallesRespuesta = pedido.getDetalles().stream()

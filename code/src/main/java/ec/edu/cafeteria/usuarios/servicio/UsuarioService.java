@@ -13,6 +13,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
+/**
+ * Clase UsuarioService.
+ *
+ * @version 1.0
+ * @since 1.0.0
+ */
 
 @Service
 public class UsuarioService {
@@ -24,6 +30,12 @@ public class UsuarioService {
     private final AutenticacionService autenticacionService;
     private final CafeteriaProperties propiedades;
 
+    /**
+     * Ejecuta UsuarioService.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     public UsuarioService(UsuarioRepository usuarioRepository, ClaveHasher claveHasher,
             AutenticacionService autenticacionService, CafeteriaProperties propiedades) {
         this.usuarioRepository = usuarioRepository;
@@ -34,6 +46,8 @@ public class UsuarioService {
 
     /**
      * RFU-01. El código de cliente lo genera el sistema; no viene del formulario.
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public Cliente registrarCliente(RegistroClienteRequest datos) {
@@ -51,6 +65,8 @@ public class UsuarioService {
     /**
      * RFU-05. Solo un administrador autenticado y sin cambio de contraseña
      * pendiente.
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public Personal registrarPersonal(
@@ -81,11 +97,23 @@ public class UsuarioService {
 
     // ---------- Validaciones ----------
 
+    /**
+     * Ejecuta validarDatosCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private void validarDatosCliente(RegistroClienteRequest datos) {
         validarCorreoInstitucional(datos.correo());
     }
 
 
+    /**
+     * Ejecuta validarCorreoInstitucional.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private void validarCorreoInstitucional(String correo) {
         String sufijo = "@" + propiedades.correoInstitucionalDominio();
         if (!correo.toLowerCase().endsWith(sufijo.toLowerCase())) {
@@ -95,6 +123,8 @@ public class UsuarioService {
 
     /**
      * La base de datos también garantiza la unicidad ante registros simultáneos.
+     * @version 1.0
+     * @since 1.0.0
      */
     private void validarUnicidad(String cedula, String correo) {
         if (usuarioRepository.buscarPorCedula(cedula).isPresent()) {
@@ -105,6 +135,12 @@ public class UsuarioService {
         }
     }
 
+    /**
+     * Ejecuta generarCodigoCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private String generarCodigoCliente() {
         String codigo;
         do {
@@ -113,6 +149,12 @@ public class UsuarioService {
         return codigo;
     }
 
+    /**
+     * Ejecuta copiarDatosPersona.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private void copiarDatosPersona(Persona persona, String nombre, String apellido, String cedula,
             String celular, String correo) {
         persona.setNombre(nombre.trim());

@@ -13,6 +13,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+/**
+ * Clase AutenticacionService.
+ *
+ * @version 1.0
+ * @since 1.0.0
+ */
 
 @Service
 public class AutenticacionService {
@@ -23,6 +29,12 @@ public class AutenticacionService {
     private final ClaveHasher claveHasher;
     private final SesionService sesionService;
 
+    /**
+     * Ejecuta AutenticacionService.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     public AutenticacionService(UsuarioRepository usuarioRepository, ClaveHasher claveHasher,
             SesionService sesionService) {
         this.usuarioRepository = usuarioRepository;
@@ -34,18 +46,36 @@ public class AutenticacionService {
     // Usuario inexistente, clave incorrecta o rol incorrecto producen el mismo
     // mensaje genérico.
 
+    /**
+     * Ejecuta ingresarCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Transactional(readOnly = true)
     public Cliente ingresarCliente(String correo, String clave) {
         Usuario u = usuarioRepository.buscarPorCorreo(correo).orElse(null);
         return verificar(u, clave, Cliente.class);
     }
 
+    /**
+     * Ejecuta ingresarPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Transactional(readOnly = true)
     public Personal ingresarPersonal(String correo, String clave) {
         Usuario u = usuarioRepository.buscarPorCorreo(correo).orElse(null);
         return verificar(u, clave, Personal.class);
     }
 
+    /**
+     * Ejecuta ingresarAdministrador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Transactional(readOnly = true)
     public Administrador ingresarAdministrador(String nombreUsuario, String clave) {
         Usuario u = usuarioRepository.buscarAdministrador(nombreUsuario).orElse(null);
@@ -54,6 +84,8 @@ public class AutenticacionService {
 
     /**
      * Abre una sesión para un usuario ya autenticado y devuelve el token de acceso.
+     * @version 1.0
+     * @since 1.0.0
      */
     public String abrirSesion(Usuario usuario) {
         return sesionService.abrir(new ContextoAutenticado(usuario.obtenerTokenAcceso(), usuario.obtenerRol()));
@@ -65,6 +97,8 @@ public class AutenticacionService {
      * Comprueba que el contexto pertenezca a un usuario persistido con el rol
      * esperado.
      * Rechaza al administrador con cambio de contraseña pendiente.
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional(readOnly = true)
     public Usuario exigirRol(ContextoAutenticado contexto, RolUsuario rol) {
@@ -81,11 +115,23 @@ public class AutenticacionService {
         return usuario;
     }
 
+    /**
+     * Ejecuta obtenerClienteAutenticado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Transactional(readOnly = true)
     public Cliente obtenerClienteAutenticado(ContextoAutenticado contexto) {
         return (Cliente) exigirRol(contexto, RolUsuario.CLIENTE);
     }
 
+    /**
+     * Ejecuta exigirAdministradorSinBloqueo.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Transactional(readOnly = true)
     public Administrador exigirAdministradorSinBloqueo(ContextoAutenticado contexto) {
         return (Administrador) exigirRol(contexto, RolUsuario.ADMINISTRADOR);
@@ -95,6 +141,8 @@ public class AutenticacionService {
 
     /**
      * Es la excepción al bloqueo por cambio pendiente. La actualización es atómica.
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public void cambiarClaveAdministrador(ContextoAutenticado contexto, String actual, String nueva,
@@ -111,6 +159,12 @@ public class AutenticacionService {
         usuarioRepository.save(admin);
     }
 
+    /**
+     * Ejecuta validarCambioClave.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private void validarCambioClave(String actual, String nueva, String confirmacion, Administrador admin) {
         if (!claveHasher.verificar(actual, admin.obtenerClaveHash())) {
             throw new NegocioException("La contraseña actual no es correcta");
@@ -125,6 +179,12 @@ public class AutenticacionService {
 
     // ---------- Internos ----------
 
+    /**
+     * Ejecuta buscarUsuario.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Usuario buscarUsuario(ContextoAutenticado contexto) {
         Optional<? extends Usuario> encontrado = contexto.rol() == RolUsuario.ADMINISTRADOR
                 ? usuarioRepository.buscarAdministrador(contexto.identificador())

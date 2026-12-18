@@ -17,6 +17,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+/**
+ * Clase AutenticacionControllerTest.
+ *
+ * @version 1.0
+ * @since 1.0.0
+ */
 
 @ExtendWith(MockitoExtension.class)
 class AutenticacionControllerTest {
@@ -24,6 +30,12 @@ class AutenticacionControllerTest {
     @Mock private AutenticacionService autenticacionService;
     @InjectMocks private AutenticacionController autenticacionController;
 
+    /**
+     * Ejecuta autenticarCliente_devuelveElTokenYElRol.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void autenticarCliente_devuelveElTokenYElRol() {
         LoginRequest solicitud = new LoginRequest("ana@institucion.edu.ec", "Clave1234");
@@ -41,6 +53,12 @@ class AutenticacionControllerTest {
         verify(autenticacionService).abrirSesion(cliente);
     }
 
+    /**
+     * Ejecuta autenticarPersonal_devuelveElTokenYElRol.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void autenticarPersonal_devuelveElTokenYElRol() {
         LoginRequest solicitud = new LoginRequest("empleado@gmail.com", "Clave1234");
@@ -58,6 +76,12 @@ class AutenticacionControllerTest {
         verify(autenticacionService).abrirSesion(personal);
     }
 
+    /**
+     * Ejecuta autenticarAdministrador_indicaSiRequiereCambioDeClave.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void autenticarAdministrador_indicaSiRequiereCambioDeClave() {
         LoginRequest solicitud = new LoginRequest("admin", "ClaveInicial123");
@@ -76,6 +100,12 @@ class AutenticacionControllerTest {
         verify(autenticacionService).abrirSesion(administrador);
     }
 
+    /**
+     * Ejecuta cambiarClaveAdministrador_delegaEnElServicio.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarClaveAdministrador_delegaEnElServicio() {
         ContextoAutenticado contexto = new ContextoAutenticado("admin", RolUsuario.ADMINISTRADOR);

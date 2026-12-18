@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Un endpoint por rol: el controlador define el rol esperado y el servicio lo
  * comprueba.
+ * @version 1.0
+ * @since 1.0.0
  */
 @RestController
 @RequestMapping("/api/auth")
@@ -26,22 +28,46 @@ public class AutenticacionController {
 
     private final AutenticacionService autenticacionService;
 
+    /**
+     * Ejecuta AutenticacionController.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     public AutenticacionController(AutenticacionService autenticacionService) {
         this.autenticacionService = autenticacionService;
     }
 
+    /**
+     * Ejecuta autenticarCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @PostMapping("/cliente")
     public LoginResponse autenticarCliente(@Valid @RequestBody LoginRequest datos) {
         Cliente cliente = autenticacionService.ingresarCliente(datos.identificador(), datos.clave());
         return new LoginResponse(autenticacionService.abrirSesion(cliente), cliente.obtenerRol(), false);
     }
 
+    /**
+     * Ejecuta autenticarPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @PostMapping("/personal")
     public LoginResponse autenticarPersonal(@Valid @RequestBody LoginRequest datos) {
         Personal personal = autenticacionService.ingresarPersonal(datos.identificador(), datos.clave());
         return new LoginResponse(autenticacionService.abrirSesion(personal), personal.obtenerRol(), false);
     }
 
+    /**
+     * Ejecuta autenticarAdministrador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @PostMapping("/administrador")
     public LoginResponse autenticarAdministrador(@Valid @RequestBody LoginRequest datos) {
         Administrador admin = autenticacionService.ingresarAdministrador(datos.identificador(), datos.clave());
@@ -49,6 +75,12 @@ public class AutenticacionController {
                 admin.debeCambiarClave());
     }
 
+    /**
+     * Ejecuta cambiarClaveAdministrador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @PostMapping("/administrador/clave")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void cambiarClaveAdministrador(ContextoAutenticado contexto,

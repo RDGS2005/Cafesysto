@@ -39,6 +39,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * Pruebas unitarias de {@link PedidoService}. Las dependencias externas se simulan con Mockito.
+ * @version 1.0
+ * @since 1.0.0
  */
 @ExtendWith(MockitoExtension.class)
 class PedidoServiceTest {
@@ -64,20 +66,44 @@ class PedidoServiceTest {
     @InjectMocks
     private PedidoService pedidoService;
 
+    /**
+     * Ejecuta crearCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Cliente crearCliente(String codigo) {
         Cliente cliente = new Cliente();
         cliente.setCodigo(codigo);
         return cliente;
     }
 
+    /**
+     * Ejecuta crearPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Personal crearPersonal() {
         return new Personal();
     }
 
+    /**
+     * Ejecuta crearProducto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Producto crearProducto(String codigo, String nombre, String precio, EstadoProducto estado) {
         return new Producto(codigo, nombre, new BigDecimal(precio), estado);
     }
 
+    /**
+     * Ejecuta crearDetalleSeleccion_devuelveElDetalleConElPrecioVigente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void crearDetalleSeleccion_devuelveElDetalleConElPrecioVigente() {
         Producto cafe = crearProducto("PRD-CAFE01", "Café", "1.50", EstadoProducto.DISPONIBLE);
@@ -91,12 +117,24 @@ class PedidoServiceTest {
         assertEquals(0, new BigDecimal("3.00").compareTo(detalle.calcularSubtotal()));
     }
 
+    /**
+     * Ejecuta crearDetalleSeleccion_rechazaCantidadNoPositiva.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void crearDetalleSeleccion_rechazaCantidadNoPositiva() {
         assertThrows(NegocioException.class, () -> pedidoService.crearDetalleSeleccion("PRD-CAFE01", 0));
         assertThrows(NegocioException.class, () -> pedidoService.crearDetalleSeleccion("PRD-CAFE01", -3));
     }
 
+    /**
+     * Ejecuta crearDetalleSeleccion_rechazaProductoNoDisponible.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void crearDetalleSeleccion_rechazaProductoNoDisponible() {
         Producto agotado = crearProducto("PRD-AGOT01", "Croissant", "1.80", EstadoProducto.NO_DISPONIBLE);
@@ -105,6 +143,12 @@ class PedidoServiceTest {
         assertThrows(NegocioException.class, () -> pedidoService.crearDetalleSeleccion("PRD-AGOT01", 1));
     }
 
+    /**
+     * Ejecuta calcularImporteTotal_sumaLosSubtotales.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void calcularImporteTotal_sumaLosSubtotales() {
         Producto cafe = crearProducto("PRD-1", "Café", "1.50", EstadoProducto.DISPONIBLE);
@@ -119,12 +163,24 @@ class PedidoServiceTest {
         assertEquals(0, new BigDecimal("6.75").compareTo(total));
     }
 
+    /**
+     * Ejecuta calcularImporteTotal_devuelveCeroSinDetalles.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void calcularImporteTotal_devuelveCeroSinDetalles() {
         assertEquals(0, BigDecimal.ZERO.compareTo(pedidoService.calcularImporteTotal(List.of())));
         assertEquals(0, BigDecimal.ZERO.compareTo(pedidoService.calcularImporteTotal(null)));
     }
 
+    /**
+     * Ejecuta confirmarPedido_guardaElPedidoPendienteConCodigoDeRetiro.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void confirmarPedido_guardaElPedidoPendienteConCodigoDeRetiro() {
         Cliente cliente = crearCliente("CLI-0001");
@@ -145,6 +201,12 @@ class PedidoServiceTest {
         verify(pedidoRepository).save(any(Pedido.class));
     }
 
+    /**
+     * Ejecuta confirmarPedido_asociaElPedidoAlClienteAutenticado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void confirmarPedido_asociaElPedidoAlClienteAutenticado() {
         Cliente cliente = crearCliente("CLI-0099");
@@ -162,6 +224,12 @@ class PedidoServiceTest {
         assertEquals("CLI-0099", confirmado.getCliente().obtenerCodigo());
     }
 
+    /**
+     * Ejecuta confirmarPedido_rechazaSeleccionVacia.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void confirmarPedido_rechazaSeleccionVacia() {
         when(autenticacionService.obtenerClienteAutenticado(CONTEXTO_CLIENTE)).thenReturn(crearCliente("CLI-0001"));
@@ -170,6 +238,12 @@ class PedidoServiceTest {
         assertThrows(NegocioException.class, () -> pedidoService.confirmarPedido(CONTEXTO_CLIENTE, null));
     }
 
+    /**
+     * Ejecuta confirmarPedido_rechazaSiNoEsCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void confirmarPedido_rechazaSiNoEsCliente() {
         when(autenticacionService.obtenerClienteAutenticado(CONTEXTO_PERSONAL))
@@ -178,6 +252,12 @@ class PedidoServiceTest {
         assertThrows(AccesoDenegadoException.class, () -> pedidoService.confirmarPedido(CONTEXTO_PERSONAL, List.of()));
     }
 
+    /**
+     * Ejecuta confirmarPedido_guardaElPrecioUnitarioDelMomentoDeLaConfirmacion.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void confirmarPedido_guardaElPrecioUnitarioDelMomentoDeLaConfirmacion() {
         Cliente cliente = crearCliente("CLI-0001");
@@ -196,6 +276,12 @@ class PedidoServiceTest {
         assertEquals(0, new BigDecimal("4.00").compareTo(confirmado.getTotal()));
     }
 
+    /**
+     * Ejecuta confirmarPedido_generaUnCodigoDeRetiroUnico.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void confirmarPedido_generaUnCodigoDeRetiroUnico() {
         Cliente cliente = crearCliente("CLI-0001");
@@ -213,6 +299,12 @@ class PedidoServiceTest {
         verify(pedidoRepository, times(2)).existeCodigoRetiro(anyString());
     }
 
+    /**
+     * Ejecuta confirmarPedido_consolidaProductosDuplicadosEnUnSoloDetalle.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void confirmarPedido_consolidaProductosDuplicadosEnUnSoloDetalle() {
         Cliente cliente = crearCliente("CLI-0001");
@@ -232,6 +324,12 @@ class PedidoServiceTest {
         assertEquals(0, new BigDecimal("7.50").compareTo(confirmado.getTotal()));
     }
 
+    /**
+     * Ejecuta confirmarPedido_rechazaSiAgotaIntentosDeCodigoUnico.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void confirmarPedido_rechazaSiAgotaIntentosDeCodigoUnico() {
         Cliente cliente = crearCliente("CLI-0001");
@@ -244,6 +342,12 @@ class PedidoServiceTest {
         assertThrows(NegocioException.class, () -> pedidoService.confirmarPedido(CONTEXTO_CLIENTE, List.of(seleccion)));
     }
 
+    /**
+     * Ejecuta consultarEstado_devuelveElEstadoDelPedidoPropio.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void consultarEstado_devuelveElEstadoDelPedidoPropio() {
         Cliente cliente = crearCliente("CLI-0001");
@@ -255,6 +359,12 @@ class PedidoServiceTest {
         assertEquals(EstadoPedido.PENDIENTE, pedidoService.consultarEstado(CONTEXTO_CLIENTE, "PED-111111"));
     }
 
+    /**
+     * Ejecuta consultarEstado_ocultaElPedidoDeOtroCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void consultarEstado_ocultaElPedidoDeOtroCliente() {
         Cliente dueno = crearCliente("CLI-0001");
@@ -268,6 +378,12 @@ class PedidoServiceTest {
                 () -> pedidoService.consultarEstado(CONTEXTO_OTRO_CLIENTE, "PED-111111"));
     }
 
+    /**
+     * Ejecuta consultarEstado_permiteAlPersonalConsultarCualquierPedido.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void consultarEstado_permiteAlPersonalConsultarCualquierPedido() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -279,6 +395,12 @@ class PedidoServiceTest {
         assertEquals(EstadoPedido.EN_PREPARACION, pedidoService.consultarEstado(CONTEXTO_PERSONAL, "PED-111111"));
     }
 
+    /**
+     * Ejecuta consultarMisPedidos_devuelveSoloLosPedidosDelClienteAutenticado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void consultarMisPedidos_devuelveSoloLosPedidosDelClienteAutenticado() {
         Cliente cliente = crearCliente("CLI-0001");
@@ -293,6 +415,12 @@ class PedidoServiceTest {
         verify(pedidoRepository).buscarPorCliente("CLI-0001");
     }
 
+    /**
+     * Ejecuta consultarPedidos_devuelveTodosLosPedidosAlPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void consultarPedidos_devuelveTodosLosPedidosAlPersonal() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -305,6 +433,12 @@ class PedidoServiceTest {
         assertEquals(List.of(pedido), resultado);
     }
 
+    /**
+     * Ejecuta consultarPedidos_rechazaSiNoEsPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void consultarPedidos_rechazaSiNoEsPersonal() {
         when(autenticacionService.exigirRol(CONTEXTO_CLIENTE, RolUsuario.PERSONAL))
@@ -313,6 +447,12 @@ class PedidoServiceTest {
         assertThrows(AccesoDenegadoException.class, () -> pedidoService.consultarPedidos(CONTEXTO_CLIENTE));
     }
 
+    /**
+     * Ejecuta listarPorEstado_filtraPorEstadoParaElPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void listarPorEstado_filtraPorEstadoParaElPersonal() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -326,6 +466,12 @@ class PedidoServiceTest {
         verify(pedidoRepository).buscarPorEstado(EstadoPedido.PENDIENTE);
     }
 
+    /**
+     * Ejecuta listarPorEstado_rechazaSiNoEsPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void listarPorEstado_rechazaSiNoEsPersonal() {
         when(autenticacionService.exigirRol(CONTEXTO_CLIENTE, RolUsuario.PERSONAL))
@@ -335,6 +481,12 @@ class PedidoServiceTest {
                 () -> pedidoService.listarPorEstado(CONTEXTO_CLIENTE, EstadoPedido.PENDIENTE));
     }
 
+    /**
+     * Ejecuta buscarPorCodigoRetiro_devuelveElPedido.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void buscarPorCodigoRetiro_devuelveElPedido() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -345,6 +497,12 @@ class PedidoServiceTest {
         assertEquals(pedido, pedidoService.buscarPorCodigoRetiro(CONTEXTO_PERSONAL, " ped-111111 "));
     }
 
+    /**
+     * Ejecuta buscarPorCodigoRetiro_rechazaCodigoInexistente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void buscarPorCodigoRetiro_rechazaCodigoInexistente() {
         when(autenticacionService.exigirRol(CONTEXTO_PERSONAL, RolUsuario.PERSONAL)).thenReturn(crearPersonal());
@@ -354,6 +512,12 @@ class PedidoServiceTest {
                 () -> pedidoService.buscarPorCodigoRetiro(CONTEXTO_PERSONAL, "PED-NOEXISTE"));
     }
 
+    /**
+     * Ejecuta buscarPorCodigoRetiro_rechazaSinSesionYRolAdministrador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void buscarPorCodigoRetiro_rechazaSinSesionYRolAdministrador() {
         assertThrows(NoAutenticadoException.class,
@@ -362,6 +526,12 @@ class PedidoServiceTest {
                 () -> pedidoService.buscarPorCodigoRetiro(CONTEXTO_ADMIN, "PED-111111"));
     }
 
+    /**
+     * Ejecuta avanzarEstado_pasaDePendienteAEnPreparacion.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void avanzarEstado_pasaDePendienteAEnPreparacion() {
         Personal personal = crearPersonal();
@@ -377,6 +547,12 @@ class PedidoServiceTest {
         assertEquals(personal, actualizado.getPersonal());
     }
 
+    /**
+     * Ejecuta avanzarEstado_pasaDeEnPreparacionAListoParaRetirar.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void avanzarEstado_pasaDeEnPreparacionAListoParaRetirar() {
         Personal personal = crearPersonal();
@@ -392,6 +568,12 @@ class PedidoServiceTest {
         assertEquals(EstadoPedido.LISTO_PARA_RETIRAR, actualizado.getEstado());
     }
 
+    /**
+     * Ejecuta avanzarEstado_rechazaElPasoAEntregado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void avanzarEstado_rechazaElPasoAEntregado() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -404,6 +586,12 @@ class PedidoServiceTest {
         assertThrows(NegocioException.class, () -> pedidoService.avanzarEstado(CONTEXTO_PERSONAL, "PED-111111"));
     }
 
+    /**
+     * Ejecuta avanzarEstado_rechazaSaltosYRetrocesos.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void avanzarEstado_rechazaSaltosYRetrocesos() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -418,6 +606,12 @@ class PedidoServiceTest {
         assertThrows(NegocioException.class, () -> pedido.cambiarEstado(EstadoPedido.PENDIENTE));
     }
 
+    /**
+     * Ejecuta avanzarEstado_rechazaSiNoEsPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void avanzarEstado_rechazaSiNoEsPersonal() {
         when(autenticacionService.exigirRol(CONTEXTO_CLIENTE, RolUsuario.PERSONAL))
@@ -426,6 +620,12 @@ class PedidoServiceTest {
         assertThrows(AccesoDenegadoException.class, () -> pedidoService.avanzarEstado(CONTEXTO_CLIENTE, "PED-111111"));
     }
 
+    /**
+     * Ejecuta entregarPedido_marcaEntregadoConElCodigoCorrecto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void entregarPedido_marcaEntregadoConElCodigoCorrecto() {
         Personal personal = crearPersonal();
@@ -443,6 +643,12 @@ class PedidoServiceTest {
         assertEquals(personal, entregado.getPersonal());
     }
 
+    /**
+     * Ejecuta entregarPedido_rechazaCodigoDeRetiroIncorrecto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void entregarPedido_rechazaCodigoDeRetiroIncorrecto() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -456,6 +662,12 @@ class PedidoServiceTest {
                 () -> pedidoService.entregarPedido(CONTEXTO_PERSONAL, "PED-111111", "PED-999999"));
     }
 
+    /**
+     * Ejecuta entregarPedido_rechazaSiNoEstaListoParaRetirar.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void entregarPedido_rechazaSiNoEstaListoParaRetirar() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -467,6 +679,12 @@ class PedidoServiceTest {
                 () -> pedidoService.entregarPedido(CONTEXTO_PERSONAL, "PED-111111", "PED-111111"));
     }
 
+    /**
+     * Ejecuta entregarPedido_rechazaSiYaFueEntregado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void entregarPedido_rechazaSiYaFueEntregado() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -481,6 +699,12 @@ class PedidoServiceTest {
                 () -> pedidoService.entregarPedido(CONTEXTO_PERSONAL, "PED-111111", "PED-111111"));
     }
 
+    /**
+     * Ejecuta entregarPedido_rechazaSiNoEsPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void entregarPedido_rechazaSiNoEsPersonal() {
         when(autenticacionService.exigirRol(CONTEXTO_CLIENTE, RolUsuario.PERSONAL))
@@ -490,6 +714,12 @@ class PedidoServiceTest {
                 () -> pedidoService.entregarPedido(CONTEXTO_CLIENTE, "PED-111111", "PED-111111"));
     }
 
+    /**
+     * Ejecuta confirmarSeleccion_validaSesionAntesDeConsultarProductos.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void confirmarSeleccion_validaSesionAntesDeConsultarProductos() {
         when(autenticacionService.obtenerClienteAutenticado(CONTEXTO_PERSONAL))
@@ -499,6 +729,12 @@ class PedidoServiceTest {
                 CONTEXTO_PERSONAL, List.of(new SeleccionProductoRequest("PRD-CAFE01", 1))));
     }
 
+    /**
+     * Ejecuta consultarMisPedidos_rechazaSiNoEsCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void consultarMisPedidos_rechazaSiNoEsCliente() {
         when(autenticacionService.obtenerClienteAutenticado(CONTEXTO_PERSONAL))
@@ -507,6 +743,12 @@ class PedidoServiceTest {
         assertThrows(AccesoDenegadoException.class, () -> pedidoService.consultarMisPedidos(CONTEXTO_PERSONAL));
     }
 
+    /**
+     * Ejecuta listarPorEstado_conEstadoNuloDevuelveTodos.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void listarPorEstado_conEstadoNuloDevuelveTodos() {
         Pedido pedido = new Pedido("PED-111111", crearCliente("CLI-0001"));
@@ -516,6 +758,12 @@ class PedidoServiceTest {
         assertEquals(List.of(pedido), pedidoService.listarPorEstado(CONTEXTO_PERSONAL, null));
     }
 
+    /**
+     * Ejecuta buscarPorCodigoRetiro_rechazaCodigoNuloOVacio.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void buscarPorCodigoRetiro_rechazaCodigoNuloOVacio() {
         when(autenticacionService.exigirRol(CONTEXTO_PERSONAL, RolUsuario.PERSONAL)).thenReturn(crearPersonal());
@@ -526,6 +774,12 @@ class PedidoServiceTest {
                 () -> pedidoService.buscarPorCodigoRetiro(CONTEXTO_PERSONAL, "   "));
     }
 
+    /**
+     * Ejecuta avanzarEstadoYEntregar_rechazanPedidoInexistente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void avanzarEstadoYEntregar_rechazanPedidoInexistente() {
         when(autenticacionService.exigirRol(CONTEXTO_PERSONAL, RolUsuario.PERSONAL)).thenReturn(crearPersonal());

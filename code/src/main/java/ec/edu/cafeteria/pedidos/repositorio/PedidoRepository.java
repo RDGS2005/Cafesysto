@@ -11,6 +11,8 @@ import java.util.Optional;
 
 /**
  * Repositorio JPA para la persistencia y consulta de {@link Pedido}.
+ * @version 1.0
+ * @since 1.0.0
  */
 public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
@@ -28,6 +30,8 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
      *
      * @param codigoRetiro código de retiro a verificar
      * @return {@code true} si el código ya está en uso
+     * @version 1.0
+     * @since 1.0.0
      */
     @Query("select count(p) > 0 from Pedido p where p.codigoRetiro = :codigoRetiro")
     boolean existeCodigoRetiro(@Param("codigoRetiro") String codigoRetiro);

@@ -24,6 +24,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * Pruebas unitarias de {@link ProductoController}. El servicio se simula con Mockito.
+ * @version 1.0
+ * @since 1.0.0
  */
 @ExtendWith(MockitoExtension.class)
 class ProductoControllerTest {
@@ -38,10 +40,22 @@ class ProductoControllerTest {
     @InjectMocks
     private ProductoController productoController;
 
+    /**
+     * Ejecuta crearProducto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Producto crearProducto(String codigo, String nombre, EstadoProducto estado) {
         return new Producto(codigo, nombre, new BigDecimal("1.50"), estado);
     }
 
+    /**
+     * Ejecuta consultarMenu_devuelveLosProductosDisponibles.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void consultarMenu_devuelveLosProductosDisponibles() {
         Producto cafe = crearProducto(CODIGO, "Café", EstadoProducto.DISPONIBLE);
@@ -52,6 +66,12 @@ class ProductoControllerTest {
         assertEquals(List.of(ProductoResponse.desde(cafe)), menu);
     }
 
+    /**
+     * Ejecuta listarProductos_devuelveTodosLosProductos.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void listarProductos_devuelveTodosLosProductos() {
         Producto cafe = crearProducto(CODIGO, "Café", EstadoProducto.DISPONIBLE);
@@ -64,6 +84,12 @@ class ProductoControllerTest {
                 productos);
     }
 
+    /**
+     * Ejecuta registrarProducto_devuelveElProductoRegistrado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarProducto_devuelveElProductoRegistrado() {
         RegistroProductoRequest datos =
@@ -77,6 +103,12 @@ class ProductoControllerTest {
                 EstadoProducto.DISPONIBLE), respuesta);
     }
 
+    /**
+     * Ejecuta actualizarPrecio_delegaEnElServicio.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void actualizarPrecio_delegaEnElServicio() {
         BigDecimal nuevoPrecio = new BigDecimal("2.00");
@@ -87,6 +119,12 @@ class ProductoControllerTest {
         verify(productoService).actualizarPrecio(PERSONAL, CODIGO, nuevoPrecio);
     }
 
+    /**
+     * Ejecuta actualizarDisponibilidad_delegaEnElServicio.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void actualizarDisponibilidad_delegaEnElServicio() {
         productoController.actualizarDisponibilidad(PERSONAL, CODIGO,

@@ -12,6 +12,8 @@ import java.math.BigDecimal;
  * @param nombre nombre del producto
  * @param precio precio vigente del producto
  * @param estado disponibilidad del producto
+ * @version 1.0
+ * @since 1.0.0
  */
 public record ProductoResponse(String codigo, String nombre, BigDecimal precio,
                                EstadoProducto estado) {
@@ -21,6 +23,8 @@ public record ProductoResponse(String codigo, String nombre, BigDecimal precio,
      *
      * @param producto producto a convertir
      * @return respuesta con los datos del producto
+     * @version 1.0
+     * @since 1.0.0
      */
     public static ProductoResponse desde(Producto producto) {
         return new ProductoResponse(producto.getCodigo(), producto.getNombre(),

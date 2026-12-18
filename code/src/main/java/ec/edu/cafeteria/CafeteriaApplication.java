@@ -5,11 +5,23 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 import io.github.cdimascio.dotenv.Dotenv;
+/**
+ * Clase CafeteriaApplication.
+ *
+ * @version 1.0
+ * @since 1.0.0
+ */
 
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class CafeteriaApplication {
 
+    /**
+     * Ejecuta main.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     public static void main(String[] args) {
 
         Dotenv dotenv = Dotenv.configure()

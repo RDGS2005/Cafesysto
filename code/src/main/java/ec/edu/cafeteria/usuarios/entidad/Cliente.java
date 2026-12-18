@@ -6,6 +6,12 @@ import jakarta.persistence.Entity;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+/**
+ * Clase Cliente.
+ *
+ * @version 1.0
+ * @since 1.0.0
+ */
 
 @Entity
 @DiscriminatorValue("CLIENTE")
@@ -20,10 +26,22 @@ public class Cliente extends Persona {
     @Column(name = "codigo_cliente", updatable = false)
     private String codigo;
 
+    /**
+     * Ejecuta obtenerCodigo.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     public String obtenerCodigo() {
         return codigo;
     }
 
+    /**
+     * Ejecuta obtenerRol.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Override
     public RolUsuario obtenerRol() {
         return RolUsuario.CLIENTE;

@@ -15,6 +15,8 @@ import java.math.BigDecimal;
  * @param precio precio del producto, mayor que cero
  * @param estado disponibilidad inicial; si es {@code null}, el producto queda
  *               {@link EstadoProducto#DISPONIBLE}
+ * @version 1.0
+ * @since 1.0.0
  */
 public record RegistroProductoRequest(
         @NotBlank String nombre,

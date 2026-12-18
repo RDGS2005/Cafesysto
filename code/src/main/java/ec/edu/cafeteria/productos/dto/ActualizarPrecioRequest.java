@@ -10,6 +10,8 @@ import java.math.BigDecimal;
  * Datos para actualizar el precio de un producto (RFM-03-1).
  *
  * @param precio nuevo precio del producto, mayor que cero
+ * @version 1.0
+ * @since 1.0.0
  */
 public record ActualizarPrecioRequest(
         @NotNull

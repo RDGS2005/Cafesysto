@@ -4,8 +4,20 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Clase AdministradorTest.
+ *
+ * @version 1.0
+ * @since 1.0.0
+ */
 class AdministradorTest {
 
+    /**
+     * Ejecuta debeCambiarClave_devuelveTrueCuandoHayCambioPendiente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void debeCambiarClave_devuelveTrueCuandoHayCambioPendiente() {
         Administrador administrador = new Administrador();
@@ -14,6 +26,12 @@ class AdministradorTest {
         assertTrue(administrador.debeCambiarClave());
     }
 
+    /**
+     * Ejecuta debeCambiarClave_devuelveFalseCuandoYaCambioLaClave.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void debeCambiarClave_devuelveFalseCuandoYaCambioLaClave() {
         Administrador administrador = new Administrador();
@@ -24,6 +42,12 @@ class AdministradorTest {
         assertFalse(administrador.debeCambiarClave(), "Un indicador nulo no debe activar el bloqueo");
     }
 
+    /**
+     * Ejecuta actualizarClave_guardaElNuevoHashYRetiraLaMarcaDeCambioPendiente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void actualizarClave_guardaElNuevoHashYRetiraLaMarcaDeCambioPendiente() {
         Administrador administrador = new Administrador();
@@ -36,6 +60,12 @@ class AdministradorTest {
         assertFalse(administrador.debeCambiarClave());
     }
 
+    /**
+     * Ejecuta obtenerTokenAcceso_devuelveElNombreDeUsuario.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void obtenerTokenAcceso_devuelveElNombreDeUsuario() {
         Administrador administrador = new Administrador();
@@ -44,6 +74,12 @@ class AdministradorTest {
         assertEquals("admin", administrador.obtenerTokenAcceso());
     }
 
+    /**
+     * Ejecuta obtenerRol_devuelveAdministrador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void obtenerRol_devuelveAdministrador() {
         assertEquals(RolUsuario.ADMINISTRADOR, new Administrador().obtenerRol());

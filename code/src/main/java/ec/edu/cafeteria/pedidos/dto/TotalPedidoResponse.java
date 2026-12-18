@@ -8,6 +8,8 @@ import java.util.List;
  *
  * @param detalles líneas valorizadas con precio unitario vigente y subtotal
  * @param total importe total calculado
+ * @version 1.0
+ * @since 1.0.0
  */
 public record TotalPedidoResponse(List<DetallePedidoResponse> detalles, BigDecimal total) {
 }

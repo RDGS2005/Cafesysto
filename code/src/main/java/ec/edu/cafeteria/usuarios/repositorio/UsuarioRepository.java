@@ -14,6 +14,8 @@ import java.util.Optional;
  * Contrato de persistencia de usuarios. guardar y actualizarCredenciales del
  * diagrama
  * corresponden a {@code save}, que ya hereda de JpaRepository.
+ * @version 1.0
+ * @since 1.0.0
  */
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
@@ -26,12 +28,24 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     @Query("select c from Cliente c where c.codigo = :codigo")
     Optional<Cliente> buscarPorCodigoCliente(@Param("codigo") String codigo);
 
+    /**
+     * Ejecuta existeCodigoCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Query("select count(c) > 0 from Cliente c where c.codigo = :codigo")
     boolean existeCodigoCliente(@Param("codigo") String codigo);
 
     @Query("select a from Administrador a where lower(a.nombreUsuario) = lower(:nombreUsuario)")
     Optional<Administrador> buscarAdministrador(@Param("nombreUsuario") String nombreUsuario);
 
+    /**
+     * Ejecuta existeAdministrador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Query("select count(a) > 0 from Administrador a")
     boolean existeAdministrador();
 }

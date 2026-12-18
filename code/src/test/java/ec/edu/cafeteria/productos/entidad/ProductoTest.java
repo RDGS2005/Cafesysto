@@ -10,13 +10,27 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Pruebas unitarias de la entidad {@link Producto}.
+ * @version 1.0
+ * @since 1.0.0
  */
 class ProductoTest {
 
+    /**
+     * Ejecuta crearProducto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Producto crearProducto(EstadoProducto estado) {
         return new Producto("PRD-CAFE01", "Café", new BigDecimal("1.50"), estado);
     }
 
+    /**
+     * Ejecuta cambiarPrecio_actualizaElPrecio.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarPrecio_actualizaElPrecio() {
         Producto producto = crearProducto(EstadoProducto.DISPONIBLE);
@@ -27,6 +41,12 @@ class ProductoTest {
         assertEquals(nuevoPrecio, producto.getPrecio());
     }
 
+    /**
+     * Ejecuta cambiarDisponibilidad_actualizaElEstado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarDisponibilidad_actualizaElEstado() {
         Producto producto = crearProducto(EstadoProducto.DISPONIBLE);
@@ -36,6 +56,12 @@ class ProductoTest {
         assertEquals(EstadoProducto.NO_DISPONIBLE, producto.getEstado());
     }
 
+    /**
+     * Ejecuta estaDisponible_devuelveTrueSiElEstadoEsDisponible.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void estaDisponible_devuelveTrueSiElEstadoEsDisponible() {
         Producto producto = crearProducto(EstadoProducto.DISPONIBLE);
@@ -43,6 +69,12 @@ class ProductoTest {
         assertTrue(producto.estaDisponible());
     }
 
+    /**
+     * Ejecuta estaDisponible_devuelveFalseSiElEstadoEsNoDisponible.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void estaDisponible_devuelveFalseSiElEstadoEsNoDisponible() {
         Producto producto = crearProducto(EstadoProducto.NO_DISPONIBLE);

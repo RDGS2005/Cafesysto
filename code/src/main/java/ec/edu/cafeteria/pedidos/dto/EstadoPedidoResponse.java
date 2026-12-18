@@ -7,6 +7,8 @@ import ec.edu.cafeteria.pedidos.entidad.EstadoPedido;
  *
  * @param codigoRetiro código único de retiro del pedido
  * @param estado estado actual del pedido
+ * @version 1.0
+ * @since 1.0.0
  */
 public record EstadoPedidoResponse(String codigoRetiro, EstadoPedido estado) {
 }

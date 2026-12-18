@@ -16,6 +16,8 @@ import java.math.BigDecimal;
  *
  * <p>El código y el nombre se asignan al registrar el producto y no se modifican
  * después (RFM-02, RFM-03-1, RFM-03-2). Solo cambian el precio y la disponibilidad.</p>
+ * @version 1.0
+ * @since 1.0.0
  */
 @Entity
 @Table(name = "producto")
@@ -40,6 +42,8 @@ public class Producto {
 
     /**
      * Constructor requerido por JPA. No debe usarse desde el código de la aplicación.
+     * @version 1.0
+     * @since 1.0.0
      */
     protected Producto() {
     }
@@ -51,6 +55,8 @@ public class Producto {
      * @param nombre nombre del producto
      * @param precio precio del producto, mayor que cero
      * @param estado disponibilidad inicial del producto
+     * @version 1.0
+     * @since 1.0.0
      */
     public Producto(String codigo, String nombre, BigDecimal precio, EstadoProducto estado) {
         this.codigo = codigo;
@@ -64,6 +70,8 @@ public class Producto {
      * el precio con el que se registraron (RN-NEG-04).
      *
      * @param nuevoPrecio nuevo precio del producto
+     * @version 1.0
+     * @since 1.0.0
      */
     public void cambiarPrecio(BigDecimal nuevoPrecio) {
         this.precio = nuevoPrecio;
@@ -73,6 +81,8 @@ public class Producto {
      * Cambia la disponibilidad del producto en el menú.
      *
      * @param nuevoEstado nuevo estado de disponibilidad
+     * @version 1.0
+     * @since 1.0.0
      */
     public void cambiarDisponibilidad(EstadoProducto nuevoEstado) {
         this.estado = nuevoEstado;
@@ -82,6 +92,8 @@ public class Producto {
      * Indica si el producto puede incluirse en nuevos pedidos (RN-NEG-02).
      *
      * @return {@code true} si el estado es {@link EstadoProducto#DISPONIBLE}
+     * @version 1.0
+     * @since 1.0.0
      */
     public boolean estaDisponible() {
         return estado == EstadoProducto.DISPONIBLE;
@@ -91,6 +103,8 @@ public class Producto {
      * Devuelve el identificador interno de la base de datos.
      *
      * @return identificador del producto
+     * @version 1.0
+     * @since 1.0.0
      */
     public Long getId() {
         return id;
@@ -100,6 +114,8 @@ public class Producto {
      * Devuelve el código único del producto.
      *
      * @return código del producto
+     * @version 1.0
+     * @since 1.0.0
      */
     public String getCodigo() {
         return codigo;
@@ -109,6 +125,8 @@ public class Producto {
      * Devuelve el nombre del producto.
      *
      * @return nombre del producto
+     * @version 1.0
+     * @since 1.0.0
      */
     public String getNombre() {
         return nombre;
@@ -118,6 +136,8 @@ public class Producto {
      * Devuelve el precio vigente del producto.
      *
      * @return precio del producto
+     * @version 1.0
+     * @since 1.0.0
      */
     public BigDecimal getPrecio() {
         return precio;
@@ -127,6 +147,8 @@ public class Producto {
      * Devuelve la disponibilidad del producto.
      *
      * @return estado del producto
+     * @version 1.0
+     * @since 1.0.0
      */
     public EstadoProducto getEstado() {
         return estado;

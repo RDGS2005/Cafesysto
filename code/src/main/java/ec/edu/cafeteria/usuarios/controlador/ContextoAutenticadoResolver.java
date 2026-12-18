@@ -15,6 +15,8 @@ import org.springframework.web.method.support.ModelAndViewContainer;
  * partir de la
  * cabecera "Authorization: Bearer &lt;token&gt;". Sin token válido responde
  * 401.
+ * @version 1.0
+ * @since 1.0.0
  */
 @Component
 public class ContextoAutenticadoResolver implements HandlerMethodArgumentResolver {
@@ -23,15 +25,33 @@ public class ContextoAutenticadoResolver implements HandlerMethodArgumentResolve
 
     private final SesionService sesionService;
 
+    /**
+     * Ejecuta ContextoAutenticadoResolver.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     public ContextoAutenticadoResolver(SesionService sesionService) {
         this.sesionService = sesionService;
     }
 
+    /**
+     * Ejecuta supportsParameter.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Override
     public boolean supportsParameter(MethodParameter parameter) {
         return ContextoAutenticado.class.equals(parameter.getParameterType());
     }
 
+    /**
+     * Ejecuta resolveArgument.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Override
     public Object resolveArgument(MethodParameter parameter, ModelAndViewContainer mavContainer,
             NativeWebRequest webRequest, WebDataBinderFactory binderFactory) {

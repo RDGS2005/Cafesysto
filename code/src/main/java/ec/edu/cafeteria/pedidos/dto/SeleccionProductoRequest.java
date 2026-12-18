@@ -5,6 +5,8 @@ package ec.edu.cafeteria.pedidos.dto;
  *
  * @param codigoProducto código único del producto
  * @param cantidad cantidad entera positiva solicitada
+ * @version 1.0
+ * @since 1.0.0
  */
 public record SeleccionProductoRequest(String codigoProducto, int cantidad) {
 }

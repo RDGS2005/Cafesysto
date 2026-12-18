@@ -32,6 +32,8 @@ import java.util.Map;
  * <p>Implementa las historias de usuario RFP-01, RFP-02, RFP-03, RFP-04, RFP-05-1 y RFP-05-2,
  * garantizando el cumplimiento de las reglas de negocio RN-NEG-01 a RN-NEG-07 y el control
  * de acceso por rol autenticado.</p>
+ * @version 1.0
+ * @since 1.0.0
  */
 @Service
 public class PedidoService {
@@ -52,6 +54,8 @@ public class PedidoService {
      * @param pedidoRepository repositorio de persistencia de pedidos
      * @param productoService servicio del módulo de productos
      * @param autenticacionService servicio de autenticación y validación de roles
+     * @version 1.0
+     * @since 1.0.0
      */
     public PedidoService(PedidoRepository pedidoRepository,
                          ProductoService productoService,
@@ -68,6 +72,8 @@ public class PedidoService {
      * @param codigoProducto código único del producto en el menú
      * @param cantidad cantidad solicitada del producto
      * @return detalle creado con el precio vigente del producto
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional(readOnly = true)
     public DetallePedido crearDetalleSeleccion(String codigoProducto, int cantidad) {
@@ -89,6 +95,8 @@ public class PedidoService {
      *
      * @param detalles líneas de detalle seleccionadas
      * @return suma de subtotales, o {@link BigDecimal#ZERO} si no hay detalles
+     * @version 1.0
+     * @since 1.0.0
      */
     public BigDecimal calcularImporteTotal(List<DetallePedido> detalles) {
         if (detalles == null || detalles.isEmpty()) {
@@ -110,6 +118,8 @@ public class PedidoService {
      * @param contexto identidad autenticada del cliente
      * @param items lista de productos y cantidades seleccionadas
      * @return pedido confirmado y persistido en estado {@link EstadoPedido#PENDIENTE}
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public Pedido confirmarSeleccion(ContextoAutenticado contexto, List<SeleccionProductoRequest> items) {
@@ -144,6 +154,8 @@ public class PedidoService {
      * @param contexto identidad autenticada del solicitante (debe ser {@link RolUsuario#CLIENTE})
      * @param detalles líneas de productos seleccionadas
      * @return pedido confirmado y persistido
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public Pedido confirmarPedido(ContextoAutenticado contexto, List<DetallePedido> detalles) {
@@ -164,6 +176,8 @@ public class PedidoService {
      * @param contexto identidad autenticada del solicitante
      * @param codigoRetiro código único de retiro del pedido
      * @return estado actual del pedido
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional(readOnly = true)
     public EstadoPedido consultarEstado(ContextoAutenticado contexto, String codigoRetiro) {
@@ -219,6 +233,8 @@ public class PedidoService {
      * @param contexto identidad autenticada del solicitante
      * @param codigoRetiro código de retiro del pedido
      * @return pedido encontrado
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional(readOnly = true)
     public Pedido buscarPorCodigoRetiro(ContextoAutenticado contexto, String codigoRetiro) {
@@ -251,6 +267,8 @@ public class PedidoService {
      * @param contexto identidad autenticada del personal
      * @param codigoRetiro código de retiro del pedido a avanzar
      * @return pedido actualizado con el nuevo estado
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public Pedido avanzarEstado(ContextoAutenticado contexto, String codigoRetiro) {
@@ -285,6 +303,8 @@ public class PedidoService {
      * @param codigoRetiro código de retiro del pedido a entregar
      * @param codigoPresentado código presentado por el cliente al retirar
      * @return pedido actualizado en estado {@link EstadoPedido#ENTREGADO}
+     * @version 1.0
+     * @since 1.0.0
      */
     @Transactional
     public Pedido entregarPedido(ContextoAutenticado contexto, String codigoRetiro, String codigoPresentado) {
@@ -306,6 +326,12 @@ public class PedidoService {
         return pedidoRepository.save(pedido);
     }
 
+    /**
+     * Ejecuta crearYGuardarPedido.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Pedido crearYGuardarPedido(Cliente cliente, Map<String, Integer> cantidadesPorCodigo) {
         Pedido pedido = new Pedido(generarCodigoRetiro(), cliente);
 
@@ -326,10 +352,22 @@ public class PedidoService {
         return pedidoRepository.save(pedido);
     }
 
+    /**
+     * Ejecuta exigirPersonal.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Personal exigirPersonal(ContextoAutenticado contexto) {
         return (Personal) autenticacionService.exigirRol(contexto, RolUsuario.PERSONAL);
     }
 
+    /**
+     * Ejecuta buscarPedidoExistente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Pedido buscarPedidoExistente(String codigoRetiro) {
         if (codigoRetiro == null || codigoRetiro.isBlank()) {
             throw new RecursoNoEncontradoException("Pedido no encontrado");
@@ -339,6 +377,12 @@ public class PedidoService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("Pedido no encontrado"));
     }
 
+    /**
+     * Ejecuta perteneceAlCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private boolean perteneceAlCliente(Pedido pedido, Cliente cliente) {
         if (pedido.getCliente() == null || cliente == null) {
             return false;
@@ -372,14 +416,32 @@ public class PedidoService {
         return cantidadesPorCodigo;
     }
 
+    /**
+     * Ejecuta validarSeleccion.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private boolean validarSeleccion(List<DetallePedido> detalles) {
         return detalles != null && !detalles.isEmpty();
     }
 
+    /**
+     * Ejecuta validarCantidadPositiva.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private boolean validarCantidadPositiva(int cantidad) {
         return cantidad > 0;
     }
 
+    /**
+     * Ejecuta validarTransicionEstado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private boolean validarTransicionEstado(EstadoPedido estadoActual, EstadoPedido nuevoEstado) {
         if (estadoActual == null || nuevoEstado == null) {
             return false;
@@ -389,10 +451,22 @@ public class PedidoService {
                 || (estadoActual == EstadoPedido.LISTO_PARA_RETIRAR && nuevoEstado == EstadoPedido.ENTREGADO);
     }
 
+    /**
+     * Ejecuta validarCodigoRetiro.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private boolean validarCodigoRetiro(Pedido pedido, String codigoPresentado) {
         return pedido != null && pedido.verificarCodigoRetiro(codigoPresentado);
     }
 
+    /**
+     * Ejecuta generarCodigoRetiro.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private String generarCodigoRetiro() {
         for (int intento = 0; intento < MAX_INTENTOS_CODIGO; intento++) {
             StringBuilder sb = new StringBuilder(PREFIJO_CODIGO_RETIRO);

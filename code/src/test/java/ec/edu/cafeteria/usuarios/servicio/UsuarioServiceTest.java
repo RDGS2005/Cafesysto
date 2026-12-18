@@ -38,6 +38,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+/**
+ * Clase UsuarioServiceTest.
+ *
+ * @version 1.0
+ * @since 1.0.0
+ */
 
 @ExtendWith(MockitoExtension.class)
 class UsuarioServiceTest {
@@ -46,12 +52,24 @@ class UsuarioServiceTest {
     private static ValidatorFactory fabrica;
     private static Validator validador;
 
+    /**
+     * Ejecuta prepararValidador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @BeforeAll
     static void prepararValidador() {
         fabrica = Validation.buildDefaultValidatorFactory();
         validador = fabrica.getValidator();
     }
 
+    /**
+     * Ejecuta cerrarValidador.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @AfterAll
     static void cerrarValidador() {
         fabrica.close();
@@ -72,6 +90,12 @@ class UsuarioServiceTest {
     @InjectMocks
     private UsuarioService usuarioService;
 
+    /**
+     * Ejecuta registrarCliente_guardaElClienteConClaveHasheadaYCodigoGenerado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarCliente_guardaElClienteConClaveHasheadaYCodigoGenerado() {
         RegistroClienteRequest datos = new RegistroClienteRequest(
@@ -98,6 +122,12 @@ class UsuarioServiceTest {
         verify(usuarioRepository).save(resultado);
     }
 
+    /**
+     * Ejecuta registrarCliente_rechazaCamposObligatoriosVacios.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarCliente_rechazaCamposObligatoriosVacios() {
         // La validación de formato se aplica con @Valid en UsuarioController.
@@ -112,6 +142,12 @@ class UsuarioServiceTest {
         verifyNoInteractions(usuarioRepository, claveHasher);
     }
 
+    /**
+     * Ejecuta registrarCliente_rechazaCedulaOCelularQueNoTenganDiezDigitos.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarCliente_rechazaCedulaOCelularQueNoTenganDiezDigitos() {
         RegistroClienteRequest cedulaInvalida = new RegistroClienteRequest(
@@ -126,6 +162,12 @@ class UsuarioServiceTest {
         verifyNoInteractions(usuarioRepository, claveHasher);
     }
 
+    /**
+     * Ejecuta registrarCliente_rechazaCorreoNoInstitucional.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarCliente_rechazaCorreoNoInstitucional() {
         RegistroClienteRequest datos = new RegistroClienteRequest(
@@ -139,6 +181,12 @@ class UsuarioServiceTest {
         verifyNoInteractions(usuarioRepository, claveHasher);
     }
 
+    /**
+     * Ejecuta registrarCliente_aceptaCorreoDelDominioInstitucional.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarCliente_aceptaCorreoDelDominioInstitucional() {
         RegistroClienteRequest datos = new RegistroClienteRequest(
@@ -160,6 +208,12 @@ class UsuarioServiceTest {
         assertTrue(guardado.getCodigo().matches("CLI-\\d{6}"));
     }
 
+    /**
+     * Ejecuta registrarCliente_rechazaCedulaDuplicada.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarCliente_rechazaCedulaDuplicada() {
         RegistroClienteRequest datos = new RegistroClienteRequest(
@@ -176,6 +230,12 @@ class UsuarioServiceTest {
         verifyNoInteractions(claveHasher);
     }
 
+    /**
+     * Ejecuta registrarCliente_rechazaCorreoDuplicado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarCliente_rechazaCorreoDuplicado() {
         RegistroClienteRequest datos = new RegistroClienteRequest(
@@ -192,6 +252,12 @@ class UsuarioServiceTest {
         verifyNoInteractions(claveHasher);
     }
 
+    /**
+     * Ejecuta registrarCliente_generaUnCodigoDeClienteUnico.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarCliente_generaUnCodigoDeClienteUnico() {
         RegistroClienteRequest datos = new RegistroClienteRequest(
@@ -211,6 +277,12 @@ class UsuarioServiceTest {
         verify(usuarioRepository).save(cliente);
     }
 
+    /**
+     * Ejecuta registrarPersonal_guardaElPersonalSiElAdministradorEstaAutenticado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @ParameterizedTest
     @ValueSource(strings = { "empleado@gmail.com", "empleado@outlook.com", "empleado@empresa.com" })
     void registrarPersonal_guardaElPersonalSiElAdministradorEstaAutenticado(String correo) {
@@ -233,6 +305,12 @@ class UsuarioServiceTest {
         verify(autenticacionService).exigirAdministradorSinBloqueo(administrador);
     }
 
+    /**
+     * Ejecuta registrarPersonal_rechazaCorreoConFormatoInvalidoEnElDTO.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarPersonal_rechazaCorreoConFormatoInvalidoEnElDTO() {
         RegistroPersonalRequest datos = new RegistroPersonalRequest(
@@ -243,6 +321,12 @@ class UsuarioServiceTest {
         // En HTTP, el controlador bloquea esta solicitud mediante @Valid.
     }
 
+    /**
+     * Ejecuta registrarPersonal_rechazaCorreoVacioEnElDTO.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarPersonal_rechazaCorreoVacioEnElDTO() {
         RegistroPersonalRequest datos = new RegistroPersonalRequest(
@@ -253,6 +337,12 @@ class UsuarioServiceTest {
         // En HTTP, el controlador bloquea esta solicitud mediante @Valid.
     }
 
+    /**
+     * Ejecuta registrarPersonal_rechazaSiNoHayAdministradorAutenticado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarPersonal_rechazaSiNoHayAdministradorAutenticado() {
         RegistroPersonalRequest datos = new RegistroPersonalRequest(
@@ -267,6 +357,12 @@ class UsuarioServiceTest {
         verifyNoInteractions(usuarioRepository, claveHasher);
     }
 
+    /**
+     * Ejecuta registrarPersonal_rechazaSiElAdministradorTieneCambioDeClavePendiente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarPersonal_rechazaSiElAdministradorTieneCambioDeClavePendiente() {
         ContextoAutenticado administrador =
@@ -283,6 +379,12 @@ class UsuarioServiceTest {
         verifyNoInteractions(usuarioRepository, claveHasher);
     }
 
+    /**
+     * Ejecuta registrarPersonal_rechazaDatosInvalidosODuplicados.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void registrarPersonal_rechazaDatosInvalidosODuplicados() {
         // @Valid impide que llegue al servicio un DTO con cédula inválida.

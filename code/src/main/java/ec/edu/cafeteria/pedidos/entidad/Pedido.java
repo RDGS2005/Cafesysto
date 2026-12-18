@@ -30,6 +30,8 @@ import java.util.List;
  * <p>Al confirmarse inicia en estado {@link EstadoPedido#PENDIENTE} con un código de
  * retiro único (RN-NEG-05, RN-NEG-06) y conserva sus {@link DetallePedido} con el
  * precio unitario del momento de la confirmación (RN-NEG-04).</p>
+ * @version 1.0
+ * @since 1.0.0
  */
 @Entity
 @Table(name = "pedido")
@@ -73,6 +75,8 @@ public class Pedido {
 
     /**
      * Constructor requerido por JPA. No debe usarse directamente desde la lógica de negocio.
+     * @version 1.0
+     * @since 1.0.0
      */
     protected Pedido() {
     }
@@ -82,6 +86,8 @@ public class Pedido {
      *
      * @param codigoRetiro código único de retiro asignado al pedido (RN-NEG-05)
      * @param cliente cliente autenticado propietario del pedido
+     * @version 1.0
+     * @since 1.0.0
      */
     public Pedido(String codigoRetiro, Cliente cliente) {
         if (codigoRetiro == null || codigoRetiro.isBlank()) {
@@ -104,6 +110,8 @@ public class Pedido {
      * todos sus detalles (RN-NEG-03).
      *
      * @return importe total del pedido, o {@link BigDecimal#ZERO} si no tiene detalles
+     * @version 1.0
+     * @since 1.0.0
      */
     public BigDecimal calcularTotal() {
         if (detalles == null || detalles.isEmpty()) {
@@ -123,6 +131,8 @@ public class Pedido {
      * y recalcula el importe total.
      *
      * @param detalle línea de detalle a incorporar
+     * @version 1.0
+     * @since 1.0.0
      */
     public void agregarDetalle(DetallePedido detalle) {
         if (detalle == null) {
@@ -140,6 +150,8 @@ public class Pedido {
      * Elimina una línea de detalle del pedido y recalcula el importe total.
      *
      * @param detalle línea de detalle a retirar
+     * @version 1.0
+     * @since 1.0.0
      */
     public void eliminarDetalle(DetallePedido detalle) {
         if (detalle == null || this.detalles == null) {
@@ -156,6 +168,8 @@ public class Pedido {
      * definido en RN-NEG-06 (sin saltos ni retrocesos).
      *
      * @param nuevoEstado nuevo estado del pedido
+     * @version 1.0
+     * @since 1.0.0
      */
     public void cambiarEstado(EstadoPedido nuevoEstado) {
         if (nuevoEstado == null) {
@@ -175,6 +189,8 @@ public class Pedido {
      * manteniendo coherencia con las restricciones de rol en base de datos.
      *
      * @param personal personal de cafetería que atiende el pedido
+     * @version 1.0
+     * @since 1.0.0
      */
     public void asignarPersonal(Personal personal) {
         this.personal = personal;
@@ -186,6 +202,8 @@ public class Pedido {
      * condición previa para su entrega (RN-NEG-07).
      *
      * @return {@code true} si el pedido está listo para retirar
+     * @version 1.0
+     * @since 1.0.0
      */
     public boolean estaListoParaRetirar() {
         return this.estado == EstadoPedido.LISTO_PARA_RETIRAR;
@@ -197,6 +215,8 @@ public class Pedido {
      *
      * @param codigoPresentado código presentado al momento del retiro
      * @return {@code true} si coincide ignorando espacios laterales y mayúsculas/minúsculas
+     * @version 1.0
+     * @since 1.0.0
      */
     public boolean verificarCodigoRetiro(String codigoPresentado) {
         if (this.codigoRetiro == null || codigoPresentado == null || codigoPresentado.isBlank()) {
@@ -209,6 +229,8 @@ public class Pedido {
      * Devuelve el identificador interno del pedido.
      *
      * @return identificador del pedido
+     * @version 1.0
+     * @since 1.0.0
      */
     public Long getId() {
         return id;
@@ -218,6 +240,8 @@ public class Pedido {
      * Devuelve el código único de retiro del pedido.
      *
      * @return código de retiro
+     * @version 1.0
+     * @since 1.0.0
      */
     public String getCodigoRetiro() {
         return codigoRetiro;
@@ -227,6 +251,8 @@ public class Pedido {
      * Devuelve la fecha y hora de confirmación del pedido.
      *
      * @return fecha de registro
+     * @version 1.0
+     * @since 1.0.0
      */
     public OffsetDateTime getFechaRegistro() {
         return fechaRegistro;
@@ -236,6 +262,8 @@ public class Pedido {
      * Devuelve el importe total del pedido.
      *
      * @return importe total
+     * @version 1.0
+     * @since 1.0.0
      */
     public BigDecimal getTotal() {
         return total;
@@ -245,6 +273,8 @@ public class Pedido {
      * Devuelve el estado actual del pedido.
      *
      * @return estado del pedido
+     * @version 1.0
+     * @since 1.0.0
      */
     public EstadoPedido getEstado() {
         return estado;
@@ -254,6 +284,8 @@ public class Pedido {
      * Devuelve el cliente propietario del pedido.
      *
      * @return cliente del pedido
+     * @version 1.0
+     * @since 1.0.0
      */
     public Cliente getCliente() {
         return cliente;
@@ -263,6 +295,8 @@ public class Pedido {
      * Devuelve el miembro del personal que procesó o entregó el pedido.
      *
      * @return personal asignado, o {@code null} si aún está pendiente
+     * @version 1.0
+     * @since 1.0.0
      */
     public Personal getPersonal() {
         return personal;

@@ -16,19 +16,39 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Pruebas unitarias de la entidad {@link Pedido}.
+ * @version 1.0
+ * @since 1.0.0
  */
 class PedidoTest {
 
+    /**
+     * Ejecuta crearCliente.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Cliente crearCliente() {
         Cliente cliente = new Cliente();
         cliente.setCodigo("CLI-0001");
         return cliente;
     }
 
+    /**
+     * Ejecuta crearProducto.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     private Producto crearProducto(String codigo, String nombre, String precio) {
         return new Producto(codigo, nombre, new BigDecimal(precio), EstadoProducto.DISPONIBLE);
     }
 
+    /**
+     * Ejecuta calcularTotal_sumaLosSubtotalesDeLosDetalles.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void calcularTotal_sumaLosSubtotalesDeLosDetalles() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -41,6 +61,12 @@ class PedidoTest {
         assertEquals(0, new BigDecimal("6.75").compareTo(pedido.getTotal()));
     }
 
+    /**
+     * Ejecuta calcularTotal_devuelveCeroSiNoHayDetalles.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void calcularTotal_devuelveCeroSiNoHayDetalles() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -50,6 +76,12 @@ class PedidoTest {
         assertEquals(0, BigDecimal.ZERO.compareTo(total));
     }
 
+    /**
+     * Ejecuta agregarDetalle_incorporaElDetalleAlPedido.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void agregarDetalle_incorporaElDetalleAlPedido() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -62,6 +94,12 @@ class PedidoTest {
         assertEquals(0, new BigDecimal("3.00").compareTo(pedido.getTotal()));
     }
 
+    /**
+     * Ejecuta agregarDetalle_rechazaDetalleNulo.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void agregarDetalle_rechazaDetalleNulo() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -69,6 +107,12 @@ class PedidoTest {
         assertThrows(NegocioException.class, () -> pedido.agregarDetalle(null));
     }
 
+    /**
+     * Ejecuta eliminarDetalle_quitaElDetalleDelPedido.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void eliminarDetalle_quitaElDetalleDelPedido() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -82,6 +126,12 @@ class PedidoTest {
         assertEquals(0, BigDecimal.ZERO.compareTo(pedido.getTotal()));
     }
 
+    /**
+     * Ejecuta cambiarEstado_actualizaElEstado.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarEstado_actualizaElEstado() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -91,6 +141,12 @@ class PedidoTest {
         assertEquals(EstadoPedido.EN_PREPARACION, pedido.getEstado());
     }
 
+    /**
+     * Ejecuta estaListoParaRetirar_devuelveTrueSoloEnListoParaRetirar.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void estaListoParaRetirar_devuelveTrueSoloEnListoParaRetirar() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -106,6 +162,12 @@ class PedidoTest {
         assertFalse(pedido.estaListoParaRetirar());
     }
 
+    /**
+     * Ejecuta verificarCodigoRetiro_devuelveTrueSiElCodigoCoincide.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void verificarCodigoRetiro_devuelveTrueSiElCodigoCoincide() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -114,6 +176,12 @@ class PedidoTest {
         assertTrue(pedido.verificarCodigoRetiro(" ped-abc123 "));
     }
 
+    /**
+     * Ejecuta verificarCodigoRetiro_devuelveFalseSiElCodigoNoCoincide.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void verificarCodigoRetiro_devuelveFalseSiElCodigoNoCoincide() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -124,6 +192,12 @@ class PedidoTest {
         assertFalse(pedido.verificarCodigoRetiro(null));
     }
 
+    /**
+     * Ejecuta cambiarEstado_rechazaSaltosRetrocesosYNulo.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void cambiarEstado_rechazaSaltosRetrocesosYNulo() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
@@ -140,6 +214,12 @@ class PedidoTest {
         assertThrows(NegocioException.class, () -> pedido.cambiarEstado(EstadoPedido.LISTO_PARA_RETIRAR));
     }
 
+    /**
+     * Ejecuta getDetalles_devuelveVistaInmutable.
+     *
+     * @version 1.0
+     * @since 1.0.0
+     */
     @Test
     void getDetalles_devuelveVistaInmutable() {
         Pedido pedido = new Pedido("PED-ABC123", crearCliente());
