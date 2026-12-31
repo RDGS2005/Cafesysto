@@ -12,24 +12,24 @@ Se agregan cupones de descuento para aplicar en los pedidos y reducir el precio
 
 ## Clasificación
 
-[X] Mejora (feature)
-[ ] Arreglo (fix)
-[ ] Otro (chore)
+[X] Mejora (feature) <br>
+[ ] Arreglo (fix) <br>
+[ ] Otro (chore) <br>
 
 ## Prioridad
 
-[ ] Urgente
-[X] Deseable
-[ ] Opcional
+[ ] Urgente <br>
+[X] Deseable <br>
+[ ] Opcional <br>
 
 ## Estado
 
-[X] Pendiente de Análisis
-[ ] En Análisis
-[ ] Aprobado
-[ ] Rechazado
-[ ] Aplazado
-[ ] Implementado
+[X] Pendiente de Análisis <br>
+[ ] En Análisis <br>
+[ ] Aprobado <br>
+[ ] Rechazado <br>
+[ ] Aplazado <br>
+[ ] Implementado <br>
 
 ## Reglas de negocio relacionadas
 
