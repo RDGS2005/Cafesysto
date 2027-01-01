@@ -14,9 +14,10 @@ import java.math.BigDecimal;
 /**
  * Artículo ofrecido en el menú de la cafetería.
  *
- * <p>El código y el nombre se asignan al registrar el producto y no se modifican
- * después (RFM-02, RFM-03-1, RFM-03-2). Solo cambian el precio y la disponibilidad.</p>
- * @version 1.0
+ * <p>El código, el nombre y la categoría se asignan al registrar el producto y no se
+ * modifican después (RFM-02, RFM-03-1, RFM-03-2, CR-06). Solo cambian el precio y la
+ * disponibilidad.</p>
+ * @version 1.1
  * @since 1.0.0
  */
 @Entity
@@ -40,6 +41,10 @@ public class Producto {
     @Column(name = "estado", nullable = false)
     private EstadoProducto estado = EstadoProducto.DISPONIBLE;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "categoria", nullable = false, updatable = false)
+    private CategoriaProducto categoria;
+
     /**
      * Constructor requerido por JPA. No debe usarse desde el código de la aplicación.
      * @version 1.0
@@ -55,14 +60,17 @@ public class Producto {
      * @param nombre nombre del producto
      * @param precio precio del producto, mayor que cero
      * @param estado disponibilidad inicial del producto
-     * @version 1.0
+     * @param categoria categoría del producto, que no cambia después del registro
+     * @version 1.1
      * @since 1.0.0
      */
-    public Producto(String codigo, String nombre, BigDecimal precio, EstadoProducto estado) {
+    public Producto(String codigo, String nombre, BigDecimal precio, EstadoProducto estado,
+                    CategoriaProducto categoria) {
         this.codigo = codigo;
         this.nombre = nombre;
         this.precio = precio;
         this.estado = estado;
+        this.categoria = categoria;
     }
 
     /**
@@ -152,5 +160,16 @@ public class Producto {
      */
     public EstadoProducto getEstado() {
         return estado;
+    }
+
+    /**
+     * Devuelve la categoría del producto.
+     *
+     * @return categoría del producto
+     * @version 1.0
+     * @since 2.0.0
+     */
+    public CategoriaProducto getCategoria() {
+        return categoria;
     }
 }

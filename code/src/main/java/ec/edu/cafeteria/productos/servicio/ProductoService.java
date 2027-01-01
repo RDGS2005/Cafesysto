@@ -4,6 +4,7 @@ import ec.edu.cafeteria.comun.excepcion.ConflictoException;
 import ec.edu.cafeteria.comun.excepcion.NegocioException;
 import ec.edu.cafeteria.comun.excepcion.RecursoNoEncontradoException;
 import ec.edu.cafeteria.productos.dto.RegistroProductoRequest;
+import ec.edu.cafeteria.productos.entidad.CategoriaProducto;
 import ec.edu.cafeteria.productos.entidad.EstadoProducto;
 import ec.edu.cafeteria.productos.entidad.Producto;
 import ec.edu.cafeteria.productos.repositorio.ProductoRepository;
@@ -23,7 +24,7 @@ import java.util.List;
  * <p>Las operaciones de gestión del menú exigen el rol {@link RolUsuario#PERSONAL}.
  * Los métodos {@link #buscarPorCodigo(String)}, {@link #estaDisponible(String)} y
  * {@link #obtenerPrecioVigente(String)} son el contrato que usa el módulo de pedidos.</p>
- * @version 1.0
+ * @version 1.1
  * @since 1.0.0
  */
 @Service
@@ -77,15 +78,17 @@ public class ProductoService {
 
     /**
      * Registra un producto en el menú con un código generado por el sistema (RFM-02).
-     * Si no se indica estado, el producto queda disponible.
+     * Si no se indica estado, el producto queda disponible. La categoría es obligatoria
+     * y no se puede cambiar después (CR-06).
      *
      * @param contexto usuario autenticado
-     * @param datos nombre, precio y estado opcional del producto
+     * @param datos nombre, precio, categoría y estado opcional del producto
      * @return el producto registrado
-     * @throws NegocioException si el nombre está vacío o el precio no es mayor que cero
+     * @throws NegocioException si el nombre está vacío, el precio no es mayor que cero o
+     *                          no se indica la categoría
      * @throws ConflictoException si ya existe un producto con el mismo nombre
      * @throws ec.edu.cafeteria.comun.excepcion.ApiException si el usuario no es personal
-     * @version 1.0
+     * @version 1.1
      * @since 1.0.0
      */
     @Transactional
@@ -95,6 +98,7 @@ public class ProductoService {
             throw new NegocioException("El nombre del producto es obligatorio");
         }
         exigirPrecioValido(datos.precio());
+        exigirCategoria(datos.categoria());
         String nombre = datos.nombre().trim();
         if (!validarNombreUnico(nombre)) {
             throw new ConflictoException("Ya existe un producto con ese nombre");
@@ -102,7 +106,8 @@ public class ProductoService {
         EstadoProducto estado = datos.estado() != null
                 ? datos.estado()
                 : EstadoProducto.DISPONIBLE;
-        Producto producto = new Producto(generarCodigo(), nombre, datos.precio(), estado);
+        Producto producto = new Producto(generarCodigo(), nombre, datos.precio(), estado,
+                datos.categoria());
         return productoRepository.save(producto);
     }
 
@@ -218,6 +223,18 @@ public class ProductoService {
     private void exigirPrecioValido(BigDecimal precio) {
         if (!validarPrecio(precio)) {
             throw new NegocioException("El precio debe ser mayor que cero");
+        }
+    }
+
+    /**
+     * Ejecuta exigirCategoria.
+     *
+     * @version 1.0
+     * @since 2.0.0
+     */
+    private void exigirCategoria(CategoriaProducto categoria) {
+        if (categoria == null) {
+            throw new NegocioException("La categoría del producto es obligatoria");
         }
     }
 
