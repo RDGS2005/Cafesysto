@@ -5,6 +5,7 @@ import ec.edu.cafeteria.comun.excepcion.ConflictoException;
 import ec.edu.cafeteria.comun.excepcion.NegocioException;
 import ec.edu.cafeteria.comun.excepcion.RecursoNoEncontradoException;
 import ec.edu.cafeteria.productos.dto.RegistroProductoRequest;
+import ec.edu.cafeteria.productos.entidad.CategoriaProducto;
 import ec.edu.cafeteria.productos.entidad.EstadoProducto;
 import ec.edu.cafeteria.productos.entidad.Producto;
 import ec.edu.cafeteria.productos.repositorio.ProductoRepository;
@@ -64,7 +65,7 @@ class ProductoServiceTest {
      * @since 1.0.0
      */
     private Producto crearProducto(String codigo, String nombre, EstadoProducto estado) {
-        return new Producto(codigo, nombre, new BigDecimal("1.50"), estado);
+        return new Producto(codigo, nombre, new BigDecimal("1.50"), estado, CategoriaProducto.BEBIDA);
     }
 
     /**
@@ -139,7 +140,7 @@ class ProductoServiceTest {
     @Test
     void registrar_guardaElProductoConCodigoGeneradoYDisponiblePorDefecto() {
         RegistroProductoRequest datos =
-                new RegistroProductoRequest("  Café  ", new BigDecimal("1.50"), null);
+                new RegistroProductoRequest("  Café  ", new BigDecimal("1.50"), null, CategoriaProducto.BEBIDA);
         when(productoRepository.existeNombre("Café")).thenReturn(false);
         when(productoRepository.save(any(Producto.class)))
                 .thenAnswer(invocacion -> invocacion.getArgument(0));
@@ -171,7 +172,8 @@ class ProductoServiceTest {
                  * @version 1.0
                  * @since 1.0.0
                  */
-                "Té", new BigDecimal("0.80"), EstadoProducto.NO_DISPONIBLE);
+                "Té", new BigDecimal("0.80"), EstadoProducto.NO_DISPONIBLE,
+                CategoriaProducto.BEBIDA);
         when(productoRepository.existeNombre("Té")).thenReturn(false);
         when(productoRepository.save(any(Producto.class)))
                 .thenAnswer(invocacion -> invocacion.getArgument(0));
@@ -190,7 +192,7 @@ class ProductoServiceTest {
     @Test
     void registrar_rechazaPrecioNoPositivo() {
         RegistroProductoRequest datos =
-                new RegistroProductoRequest("Café", BigDecimal.ZERO, null);
+                new RegistroProductoRequest("Café", BigDecimal.ZERO, null, CategoriaProducto.BEBIDA);
 
         assertThrows(NegocioException.class, () -> productoService.registrar(PERSONAL, datos));
         verify(productoRepository, never()).save(any(Producto.class));
@@ -205,7 +207,7 @@ class ProductoServiceTest {
     @Test
     void registrar_rechazaNombreDuplicado() {
         RegistroProductoRequest datos =
-                new RegistroProductoRequest("Café", new BigDecimal("1.50"), null);
+                new RegistroProductoRequest("Café", new BigDecimal("1.50"), null, CategoriaProducto.BEBIDA);
         when(productoRepository.existeNombre("Café")).thenReturn(true);
 
         assertThrows(ConflictoException.class, () -> productoService.registrar(PERSONAL, datos));
@@ -221,7 +223,7 @@ class ProductoServiceTest {
     @Test
     void registrar_rechazaSiNoEsPersonal() {
         RegistroProductoRequest datos =
-                new RegistroProductoRequest("Café", new BigDecimal("1.50"), null);
+                new RegistroProductoRequest("Café", new BigDecimal("1.50"), null, CategoriaProducto.BEBIDA);
         rechazarRolPersonal(CLIENTE);
 
         assertThrows(AccesoDenegadoException.class,

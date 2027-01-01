@@ -1,6 +1,7 @@
 package ec.edu.cafeteria.pedidos.entidad;
 
 import ec.edu.cafeteria.comun.excepcion.NegocioException;
+import ec.edu.cafeteria.productos.entidad.CategoriaProducto;
 import ec.edu.cafeteria.productos.entidad.EstadoProducto;
 import ec.edu.cafeteria.productos.entidad.Producto;
 import ec.edu.cafeteria.usuarios.entidad.Cliente;
@@ -40,7 +41,7 @@ class PedidoTest {
      * @since 1.0.0
      */
     private Producto crearProducto(String codigo, String nombre, String precio) {
-        return new Producto(codigo, nombre, new BigDecimal(precio), EstadoProducto.DISPONIBLE);
+        return new Producto(codigo, nombre, new BigDecimal(precio), EstadoProducto.DISPONIBLE, CategoriaProducto.BEBIDA);
     }
 
     /**

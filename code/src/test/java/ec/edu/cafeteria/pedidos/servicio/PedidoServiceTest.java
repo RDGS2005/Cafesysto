@@ -9,6 +9,7 @@ import ec.edu.cafeteria.pedidos.entidad.DetallePedido;
 import ec.edu.cafeteria.pedidos.entidad.EstadoPedido;
 import ec.edu.cafeteria.pedidos.entidad.Pedido;
 import ec.edu.cafeteria.pedidos.repositorio.PedidoRepository;
+import ec.edu.cafeteria.productos.entidad.CategoriaProducto;
 import ec.edu.cafeteria.productos.entidad.EstadoProducto;
 import ec.edu.cafeteria.productos.entidad.Producto;
 import ec.edu.cafeteria.productos.servicio.ProductoService;
@@ -95,7 +96,7 @@ class PedidoServiceTest {
      * @since 1.0.0
      */
     private Producto crearProducto(String codigo, String nombre, String precio, EstadoProducto estado) {
-        return new Producto(codigo, nombre, new BigDecimal(precio), estado);
+        return new Producto(codigo, nombre, new BigDecimal(precio), estado, CategoriaProducto.BEBIDA);
     }
 
     /**

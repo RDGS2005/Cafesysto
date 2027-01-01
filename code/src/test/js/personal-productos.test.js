@@ -4,6 +4,9 @@ import { setupEnv, jsonResponse, textResponse, flush, loginAs, submit } from "./
 const HTML = `
 <form id="product-form">
   <input id="product-name"><input id="product-price">
+  <select id="product-category">
+    <option value=""></option><option value="ALIMENTO">Alimento</option><option value="BEBIDA">Bebida</option>
+  </select>
   <input id="product-available" type="checkbox">
   <p id="products-status"></p>
 </form>
@@ -77,6 +80,7 @@ describe("registrar producto", () => {
         fetchMock.mockResolvedValueOnce(jsonResponse({ codigo: "P3", nombre: "Té", precio: 1.25, estado: "DISPONIBLE" }, 201));
         $("product-name").value = "Té";
         $("product-price").value = "1.25";
+        $("product-category").value = "BEBIDA";
         $("product-available").checked = true;
 
         submit($("product-form"));
@@ -85,7 +89,7 @@ describe("registrar producto", () => {
         const [url, options] = fetchMock.mock.calls[1];
         expect(url).toBe("/api/productos");
         expect(options.method).toBe("POST");
-        expect(JSON.parse(options.body)).toEqual({ nombre: "Té", precio: "1.25", estado: "DISPONIBLE" });
+        expect(JSON.parse(options.body)).toEqual({ nombre: "Té", precio: "1.25", estado: "DISPONIBLE", categoria: "BEBIDA" });
         expect(item("P3")).not.toBeNull();
         expect($("products-status").textContent).toBe("Producto registrado exitosamente");
         expect($("product-name").value).toBe("");
