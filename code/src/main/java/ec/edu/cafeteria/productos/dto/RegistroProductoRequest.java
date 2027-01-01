@@ -1,5 +1,6 @@
 package ec.edu.cafeteria.productos.dto;
 
+import ec.edu.cafeteria.productos.entidad.CategoriaProducto;
 import ec.edu.cafeteria.productos.entidad.EstadoProducto;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
@@ -15,7 +16,8 @@ import java.math.BigDecimal;
  * @param precio precio del producto, mayor que cero
  * @param estado disponibilidad inicial; si es {@code null}, el producto queda
  *               {@link EstadoProducto#DISPONIBLE}
- * @version 1.0
+ * @param categoria categoría del producto, obligatoria: ALIMENTO o BEBIDA (CR-06)
+ * @version 1.1
  * @since 1.0.0
  */
 public record RegistroProductoRequest(
@@ -23,5 +25,6 @@ public record RegistroProductoRequest(
         @NotNull
         @DecimalMin(value = "0.00", inclusive = false, message = "debe ser mayor que cero")
         @Digits(integer = 8, fraction = 2) BigDecimal precio,
-        EstadoProducto estado) {
+        EstadoProducto estado,
+        @NotNull(message = "es obligatoria") CategoriaProducto categoria) {
 }

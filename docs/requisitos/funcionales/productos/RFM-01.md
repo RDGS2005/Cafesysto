@@ -3,7 +3,7 @@
 ## Descripción
 
 **Como** cliente de la cafetería,  
-**quiero** consultar los productos disponibles y sus precios,  
+**quiero** consultar los productos disponibles, su categoría y sus precios,  
 **para** conocer las opciones antes de realizar un pedido.
 
 ## Prioridad
@@ -12,19 +12,20 @@ Alta
 
 ## Versión
 
-v1.1
+v1.2
 
 ## Trazabilidad
 
 - Origen: RU-01
 - Issue: #2
 - Pull Request: #8
+- Solicitud de cambio: CR-06 (Issue #67)
 - Casos de prueba: CPM-02
 
 ## Criterios de aceptación
 
 - [ ] El sistema muestra todos los productos marcados como "Disponible".
-- [ ] Cada producto muestra su nombre y su precio.
+- [ ] Cada producto muestra su nombre, su categoría (Alimento o Bebida) y su precio.
 - [ ] Los productos no disponibles no se muestran en el menú para evitar confusión con el cliente.
 - [ ] El menú muestra información actualizada.
 

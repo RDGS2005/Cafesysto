@@ -4,6 +4,7 @@ import ec.edu.cafeteria.productos.dto.ActualizarDisponibilidadRequest;
 import ec.edu.cafeteria.productos.dto.ActualizarPrecioRequest;
 import ec.edu.cafeteria.productos.dto.ProductoResponse;
 import ec.edu.cafeteria.productos.dto.RegistroProductoRequest;
+import ec.edu.cafeteria.productos.entidad.CategoriaProducto;
 import ec.edu.cafeteria.productos.entidad.EstadoProducto;
 import ec.edu.cafeteria.productos.entidad.Producto;
 import ec.edu.cafeteria.productos.servicio.ProductoService;
@@ -47,7 +48,7 @@ class ProductoControllerTest {
      * @since 1.0.0
      */
     private Producto crearProducto(String codigo, String nombre, EstadoProducto estado) {
-        return new Producto(codigo, nombre, new BigDecimal("1.50"), estado);
+        return new Producto(codigo, nombre, new BigDecimal("1.50"), estado, CategoriaProducto.BEBIDA);
     }
 
     /**
@@ -93,14 +94,14 @@ class ProductoControllerTest {
     @Test
     void registrarProducto_devuelveElProductoRegistrado() {
         RegistroProductoRequest datos =
-                new RegistroProductoRequest("Café", new BigDecimal("1.50"), null);
+                new RegistroProductoRequest("Café", new BigDecimal("1.50"), null, CategoriaProducto.BEBIDA);
         Producto cafe = crearProducto(CODIGO, "Café", EstadoProducto.DISPONIBLE);
         when(productoService.registrar(PERSONAL, datos)).thenReturn(cafe);
 
         ProductoResponse respuesta = productoController.registrarProducto(PERSONAL, datos);
 
         assertEquals(new ProductoResponse(CODIGO, "Café", new BigDecimal("1.50"),
-                EstadoProducto.DISPONIBLE), respuesta);
+                EstadoProducto.DISPONIBLE, CategoriaProducto.BEBIDA), respuesta);
     }
 
     /**

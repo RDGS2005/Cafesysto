@@ -2,12 +2,13 @@
 
 ## Versión
 
-v1.1
+v1.2
 
 ## Trazabilidad
 
 - Issue: #12
 - Pull Request: #16
+- Solicitud de cambio: CR-06 (Issue #67)
 
 ## Diagrama
 
@@ -57,6 +58,7 @@ namespace Productos {
         -nombre: String
         -precio: Decimal
         -estado: EstadoProducto
+        -categoria: CategoriaProducto
         +cambiarPrecio(nuevoPrecio)
         +cambiarDisponibilidad(estado)
         +estaDisponible(): boolean
@@ -66,6 +68,12 @@ namespace Productos {
         <<enumeration>>
         DISPONIBLE
         NO_DISPONIBLE
+    }
+
+    class CategoriaProducto {
+        <<enumeration>>
+        ALIMENTO
+        BEBIDA
     }
 
 }
@@ -108,6 +116,7 @@ namespace Usuarios {
     ProductoService ..> AutenticacionService : exige PERSONAL
     ProductoRepository ..> Producto: persiste
     Producto --> EstadoProducto : estado
+    Producto --> CategoriaProducto : categoria
 
     PedidoService ..> ProductoService: consulta
     DetallePedido "*" --> "1" Producto: referencia
@@ -120,13 +129,14 @@ namespace Usuarios {
 ## Observaciones
 
 - Arquitectura MVC: 
-    - Modelo: Producto, EstadoProducto, ProductoService.
+    - Modelo: Producto, EstadoProducto, CategoriaProducto, ProductoService.
     - Controlador: ProductoController,
     - Vista: no aparece hasta el prototipo de la interfaz.
 - Los pedidos dependen de los productos y no al revés (RNF-05).
 - ProductoService expone buscarPorCodigo, estaDisponible y obtenerPrecioVigente para que Pedidos valide la disponibilidad y calcule el importe (RN-NEG-02, RN-NEG-03, RFP-01, RFP-02).
 - DetallePedido deberá guardar su propio precioUnitario, así que un cambio de precio en el menú no afecta a los pedidos ya confirmados (RN-NEG-04).
-- Producto no tiene métodos para cambiar el código ni el nombre (RFM-02, RFM-03-1, RFM-03-2).
+- Producto no tiene métodos para cambiar el código, el nombre ni la categoría (RFM-02, RFM-03-1, RFM-03-2).
+- Todo producto pertenece a una categoría, ALIMENTO o BEBIDA, obligatoria al registrarlo (RFM-02). Es inmutable para que los pedidos ya confirmados conserven la categoría con la que se vendieron, lo que usan el combo (RN-NEG-11) y el reporte de ventas (RN-NEG-18) (CR-06).
 - Los productos no se borran, se marcan como NO_DISPONIBLE, para no afectar a los pedidos existentes (RFM-03-2).
 - Para aclarar las consultas: obtenerMenu devuelve solo los productos disponibles, para el cliente (RFM-01). listarTodos devuelve todos, para que el personal pueda volver a habilitarlos (RFM-03-2).
 - Todo producto se registra como DISPONIBLE salvo que el personal indique lo contrario (RFM-02).

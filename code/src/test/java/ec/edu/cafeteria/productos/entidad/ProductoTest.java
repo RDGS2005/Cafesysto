@@ -22,7 +22,7 @@ class ProductoTest {
      * @since 1.0.0
      */
     private Producto crearProducto(EstadoProducto estado) {
-        return new Producto("PRD-CAFE01", "Café", new BigDecimal("1.50"), estado);
+        return new Producto("PRD-CAFE01", "Café", new BigDecimal("1.50"), estado, CategoriaProducto.BEBIDA);
     }
 
     /**

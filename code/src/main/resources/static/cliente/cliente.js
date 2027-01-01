@@ -13,6 +13,12 @@ import { baseAPI, getUser, findResponseErrors, authFetch } from "../util.js";
     const orderTotalAPI = `${orderAPI}/total`;
     const myOrdersAPI = `${orderAPI}/mis-pedidos`;
 
+    // Nombres legibles de las categorías de los productos
+    const CATEGORY_LABELS = {
+        ALIMENTO: "Alimento",
+        BEBIDA: "Bebida"
+    };
+
     // Nombres legibles de los estados que devuelve la API
     const STATUS_LABELS = {
         PENDIENTE: "Pendiente",
@@ -354,7 +360,7 @@ import { baseAPI, getUser, findResponseErrors, authFetch } from "../util.js";
 
     /**
      * Crea una tarjeta de producto a partir de un objeto de producto
-     * @param {object} item producto con atributos de codigo, nombre, precio y estado
+     * @param {object} item producto con atributos de codigo, nombre, precio, estado y categoria
      * @returns tarjeta HTML de producto para anexar
      */
     function createMenuItem(item) {
@@ -365,6 +371,14 @@ import { baseAPI, getUser, findResponseErrors, authFetch } from "../util.js";
         const name = document.createElement("h2");
         name.className = "menu-item-name";
         name.textContent = item.nombre;
+
+        // Nombre y categoría del producto
+        const heading = document.createElement("div");
+        heading.className = "menu-item-heading";
+        const category = document.createElement("span");
+        category.className = "menu-item-category";
+        category.textContent = CATEGORY_LABELS[item.categoria] ?? item.categoria ?? "";
+        heading.append(name, category);
 
         const price = document.createElement("p");
         price.className = "menu-item-price";
@@ -407,7 +421,7 @@ import { baseAPI, getUser, findResponseErrors, authFetch } from "../util.js";
             menuStatus.textContent = `Se agregó ${quantity} × ${item.nombre} al pedido.`;
         });
 
-        li.append(name, price, quantityLabel, button);
+        li.append(heading, price, quantityLabel, button);
         return li;
     }
 
@@ -424,7 +438,7 @@ import { baseAPI, getUser, findResponseErrors, authFetch } from "../util.js";
      */
     function menuSignature(list) {
         return list
-            .map(item => `${item.codigo}~${item.nombre}~${item.precio}~${item.estado ?? ""}`)
+            .map(item => `${item.codigo}~${item.nombre}~${item.precio}~${item.estado ?? ""}~${item.categoria ?? ""}`)
             .sort()
             .join("§");
     }

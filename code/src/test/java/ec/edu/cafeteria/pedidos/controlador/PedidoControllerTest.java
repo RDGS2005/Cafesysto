@@ -13,6 +13,7 @@ import ec.edu.cafeteria.pedidos.entidad.DetallePedido;
 import ec.edu.cafeteria.pedidos.entidad.EstadoPedido;
 import ec.edu.cafeteria.pedidos.entidad.Pedido;
 import ec.edu.cafeteria.pedidos.servicio.PedidoService;
+import ec.edu.cafeteria.productos.entidad.CategoriaProducto;
 import ec.edu.cafeteria.productos.entidad.EstadoProducto;
 import ec.edu.cafeteria.productos.entidad.Producto;
 import ec.edu.cafeteria.usuarios.entidad.Cliente;
@@ -63,7 +64,7 @@ class PedidoControllerTest {
      * @since 1.0.0
      */
     private DetallePedido crearDetalle() {
-        Producto cafe = new Producto("PRD-CAFE01", "Café", new BigDecimal("1.50"), EstadoProducto.DISPONIBLE);
+        Producto cafe = new Producto("PRD-CAFE01", "Café", new BigDecimal("1.50"), EstadoProducto.DISPONIBLE, CategoriaProducto.BEBIDA);
         return new DetallePedido(cafe, 2, new BigDecimal("1.50"));
     }
 
@@ -147,7 +148,7 @@ class PedidoControllerTest {
      */
     @Test
     void calcularTotalPrevio_consolidaProductosRepetidos() {
-        Producto cafe = new Producto("PRD-CAFE01", "Café", new BigDecimal("1.50"), EstadoProducto.DISPONIBLE);
+        Producto cafe = new Producto("PRD-CAFE01", "Café", new BigDecimal("1.50"), EstadoProducto.DISPONIBLE, CategoriaProducto.BEBIDA);
         DetallePedido detalleConsolidado = new DetallePedido(cafe, 3, new BigDecimal("1.50"));
         SeleccionPedidoRequest solicitud = new SeleccionPedidoRequest(List.of(
                 new SeleccionProductoRequest("PRD-CAFE01", 1),
