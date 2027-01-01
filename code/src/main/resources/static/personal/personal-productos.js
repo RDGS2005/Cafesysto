@@ -4,6 +4,12 @@ import { baseAPI, authFetch } from "../util.js";
     "use strict";
     const currency = new Intl.NumberFormat("es-EC", { style: "currency", currency: "USD" });
 
+    // Nombres legibles de las categorías que devuelve la API
+    const CATEGORY_LABELS = {
+        ALIMENTO: "Alimento",
+        BEBIDA: "Bebida"
+    };
+
     // APIs a utilizar
     const productAPI = `${baseAPI}/productos`;
 
@@ -11,6 +17,7 @@ import { baseAPI, authFetch } from "../util.js";
     const productForm = document.getElementById("product-form");
     const productName = document.getElementById("product-name");
     const productPrice = document.getElementById("product-price");
+    const productCategory = document.getElementById("product-category");
     const productAvailable = document.getElementById("product-available");
     const productsStatus = document.getElementById("products-status");
     const productsEmpty = document.getElementById("products-empty");
@@ -29,7 +36,8 @@ import { baseAPI, authFetch } from "../util.js";
         const registerInfo = {
             nombre: productName.value,
             precio: productPrice.value,
-            estado: productAvailable.checked ? "DISPONIBLE" : "NO_DISPONIBLE"
+            estado: productAvailable.checked ? "DISPONIBLE" : "NO_DISPONIBLE",
+            categoria: productCategory.value
         };
 
         try {
@@ -64,7 +72,7 @@ import { baseAPI, authFetch } from "../util.js";
 
     /**
      * Crea una tarjeta de producto a partir de un objeto de producto
-     * @param {object} product producto con atributos de codigo, nombre, precio y estado
+     * @param {object} product producto con atributos de codigo, nombre, precio, estado y categoria
      * @returns tarjeta HTML de producto para anexar
      */
     function createProductItem(product) {
@@ -80,6 +88,10 @@ import { baseAPI, authFetch } from "../util.js";
         const name = document.createElement("strong");
         name.className = "product-name";
         name.textContent = product.nombre;
+
+        const category = document.createElement("span");
+        category.className = "product-category";
+        category.textContent = CATEGORY_LABELS[product.categoria] ?? product.categoria ?? "";
 
         // Formulario de cambio de precio del producto
         let priceCell;
@@ -155,7 +167,7 @@ import { baseAPI, authFetch } from "../util.js";
         toggle.addEventListener("click", () => toggleAvailability(product));
         actions.append(toggle);
 
-        li.append(code, name, priceCell, badge, actions);
+        li.append(code, name, category, priceCell, badge, actions);
         return li;
     }
 

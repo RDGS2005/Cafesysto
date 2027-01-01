@@ -83,6 +83,7 @@
 
 .btn:focus-visible,
 .field input:focus-visible,
+.field select:focus-visible,
 .price-input:focus-visible {
     outline: 3px solid #1f6f8b;
     outline-offset: 2px;
@@ -99,6 +100,7 @@
 
 .field input[type="text"],
 .field input[type="number"],
+.field select,
 .price-input {
     width: 100%;
     padding: 0.45rem 0.6rem;
@@ -136,7 +138,7 @@
 
 .form-fields {
     display: grid;
-    grid-template-columns: 2fr 1fr auto;
+    grid-template-columns: 2fr 1fr 1fr auto;
     align-items: end;
     gap: 0.75rem 1rem;
 }
@@ -152,8 +154,8 @@
 
 .product-item {
     display: grid;
-    grid-template-columns: 6rem 1fr auto auto auto;
-    grid-template-areas: "code name price badge actions";
+    grid-template-columns: 6rem 1fr auto auto auto auto;
+    grid-template-areas: "code name category price badge actions";
     align-items: center;
     gap: 0.5rem 1rem;
     padding: 0.6rem 1rem;
@@ -164,6 +166,7 @@
 
 .product-code { grid-area: code; font-variant-numeric: tabular-nums; font-weight: 600; }
 .product-name { grid-area: name; }
+.product-category { grid-area: category; }
 .product-price,
 .price-form { grid-area: price; }
 .badge { grid-area: badge; }
@@ -338,7 +341,7 @@
         grid-template-columns: 1fr auto;
         grid-template-areas:
             "code badge"
-            "name name"
+            "name category"
             "price price"
             "actions actions";
     }
